@@ -2,6 +2,7 @@ import {
   ART_URLS,
   PLAYLIST_TRACKS,
 } from '../data/musicData';
+import { GALLERY_PLACEHOLDERS } from '../data/galleryData';
 import { ArtworkImage } from './ArtworkImage';
 
 interface HomeViewProps {
@@ -131,7 +132,7 @@ export function HomeView({
           </article>
         </section>
 
-        {/* Made for You: Two-Column Playlist Cards */}
+        {/* Made for You: Two-Column Gallery Cards */}
         <section aria-labelledby="mobile-playlists-title">
           <div className="flex items-baseline justify-between mb-2">
             <h2
@@ -141,35 +142,22 @@ export function HomeView({
               Made for You
             </h2>
             <span className="font-label text-label-sm text-on-surface-variant">
-              5 playlists
+              5 memories
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            {mobileMadeForYouOrder.map((trackIdx) => {
-              const t = PLAYLIST_TRACKS[trackIdx];
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => onSelectTrack(t.index)}
-                  className="flex flex-col text-left rounded bg-surface-container p-2 hover:bg-surface-container-high transition-colors duration-150"
-                >
-                  <ArtworkImage
-                    src={t.art}
-                    alt={t.title}
-                    fallbackGradient={t.fallbackGradient}
-                    className="aspect-square w-full rounded object-cover mb-2"
-                  />
-                  <h3 className="font-title text-title-md text-on-surface truncate w-full">
-                    {t.title}
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">
-                    {t.mobileDescription}
-                  </p>
-                </button>
-              );
-            })}
+            {GALLERY_PLACEHOLDERS.slice(0, 5).map((photo) => (
+              <div key={photo.id} className="overflow-hidden rounded bg-surface-container">
+                <div className={`relative aspect-square w-full rounded bg-gradient-to-br ${photo.gradient} mb-2 overflow-hidden flex items-center justify-center`}>
+                  <span className="material-symbols-outlined text-4xl text-white/75">{photo.icon}</span>
+                </div>
+                <div className="px-1 pb-2">
+                  <h3 className="font-title text-title-md text-on-surface truncate w-full">{photo.title}</h3>
+                  <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">{photo.caption}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       </div>
@@ -180,9 +168,9 @@ export function HomeView({
         <section aria-labelledby="greeting-heading">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <p className="font-label text-label-md text-primary uppercase mb-1">
+              {/* <p className="font-label text-label-md text-primary uppercase mb-1">
                 Made for Your Birthday
-              </p>
+              </p> */}
               <h1
                 id="greeting-heading"
                 className="font-headline text-headline-lg text-on-surface"
@@ -261,7 +249,7 @@ export function HomeView({
           </div>
         </section>
 
-        {/* Made for You: 5 Personal Playlists Grid */}
+        {/* Made for You: 5 Gallery Memories Grid */}
         <section aria-labelledby="made-for-you-heading">
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2
@@ -271,54 +259,26 @@ export function HomeView({
               Made for You
             </h2>
             <span className="font-label text-label-md text-on-surface-variant whitespace-nowrap">
-              5 curated chapters
+              5 memories
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
-            {PLAYLIST_TRACKS.map((t) => {
-              const isCurrent = currentTrackIndex === t.index;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => onSelectTrack(t.index)}
-                  className="group flex flex-col h-full text-left rounded bg-surface-container p-4 transition-colors duration-200 ease-out hover:bg-surface-container-high cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <div className="relative aspect-square w-full rounded bg-surface-container-high mb-4 overflow-hidden">
-                    <ArtworkImage
-                      src={t.art}
-                      alt={`${t.title} album cover`}
-                      fallbackGradient={t.fallbackGradient}
-                      className="w-full h-full object-cover"
-                    />
-                    <span
-                      className={`absolute bottom-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg transition-all duration-200 ease-out ${
-                        isCurrent && isPlaying
-                          ? 'opacity-100 translate-y-0'
-                          : 'opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-title-lg material-fill">
-                        {isCurrent && isPlaying ? 'pause' : 'play_arrow'}
-                      </span>
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-1 w-full">
-                    <h3
-                      className={`font-title text-title-md truncate ${
-                        isCurrent ? 'text-primary' : 'text-on-surface-container'
-                      }`}
-                    >
-                      {t.title}
-                    </h3>
-                    <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">
-                      {t.description}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+            {GALLERY_PLACEHOLDERS.slice(0, 5).map((photo) => (
+              <div
+                key={photo.id}
+                className="group flex flex-col h-full text-left rounded bg-surface-container p-4 transition-colors duration-200 ease-out hover:bg-surface-container-high"
+              >
+                <div className={`relative aspect-square w-full rounded bg-gradient-to-br ${photo.gradient} mb-4 overflow-hidden flex items-center justify-center`}>
+                  <span className="material-symbols-outlined text-5xl text-white/80">{photo.icon}</span>
+                  <span className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/25 px-2 py-1 font-label text-[9px] uppercase tracking-widest text-white/80">Photo soon</span>
+                </div>
+                <div className="flex flex-col gap-1 w-full">
+                  <h3 className="font-title text-title-md truncate text-on-surface group-hover:text-primary transition-colors">{photo.title}</h3>
+                  <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">{photo.caption}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
