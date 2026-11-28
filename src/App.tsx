@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { synthPlayer } from './audio/synthPlayer';
 import { HomeView } from './components/HomeView';
+import { FeaturedNotesModal } from './components/FeaturedNotesModal';
+import {
+  DesktopBirthdayNotesPanel,
+  MobileBirthdayNotesPanel,
+} from './components/BirthdayNotesPanel';
 import { LibraryView } from './components/LibraryView';
 import { PlayerBar } from './components/PlayerBar';
 import { SearchView } from './components/SearchView';
@@ -25,6 +30,8 @@ export default function App() {
   const [repeat, setRepeat] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isWrappedOpen, setIsWrappedOpen] = useState(false);
+  const [activeNoteIndex, setActiveNoteIndex] = useState(0);
+  const [isFeaturedNoteOpen, setIsFeaturedNoteOpen] = useState(false);
 
   const [favoriteTrackIds, setFavoriteTrackIds] = useState<string[]>(() => {
     try {
@@ -192,6 +199,10 @@ export default function App() {
               isPlaying={isPlaying}
               onSelectTrack={selectTrack}
               onOpenWrapped={() => setIsWrappedOpen(true)}
+              onOpenNote={(index) => {
+                setActiveNoteIndex(index);
+                setIsFeaturedNoteOpen(true);
+              }}
             />
           )}
 
@@ -215,7 +226,13 @@ export default function App() {
               onToggleTrackFavorite={toggleTrackFavorite}
             />
           )}
+
+          {/* Mobile birthday letter: placed after the active page content. */}
+          <MobileBirthdayNotesPanel />
         </main>
+
+        {/* Persistent desktop right rail fills the unused workspace on every page. */}
+        <DesktopBirthdayNotesPanel />
       </div>
 
       <PlayerBar
@@ -239,6 +256,13 @@ export default function App() {
         onToggleFavorite={() => toggleTrackFavorite(currentTrack.id)}
         onOpenWrapped={() => setIsWrappedOpen(true)}
         onNavigate={navigate}
+      />
+
+      <FeaturedNotesModal
+        isOpen={isFeaturedNoteOpen}
+        noteIndex={activeNoteIndex}
+        onChangeNote={setActiveNoteIndex}
+        onClose={() => setIsFeaturedNoteOpen(false)}
       />
 
       <WrappedStoryModal

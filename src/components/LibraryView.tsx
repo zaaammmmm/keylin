@@ -1,10 +1,25 @@
 import { useState } from 'react';
-import { FEATURED_MEMORIES, PLAYLIST_TRACKS } from '../data/musicData';
+import { PLAYLIST_TRACKS } from '../data/musicData';
 import { ArtworkImage } from './ArtworkImage';
 
 type LibraryFilter = 'all' | 'playlists' | 'memories' | 'favorites';
-type LibrarySort = 'Recently Added' | 'Alphabetical';
+type LibrarySort = 'Default' | 'Alphabetical';
 type LibraryViewMode = 'grid' | 'list';
+
+type GalleryPlaceholder = { id: string; title: string; caption: string; icon: string; gradient: string };
+
+const GALLERY_PLACEHOLDERS: GalleryPlaceholder[] = [
+  { id: 'golden-hour', title: 'Golden Hour', caption: 'A moment worth keeping', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+  { id: 'little-things', title: 'Little Things', caption: 'The details that matter', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+  { id: 'somewhere', title: 'Somewhere Together', caption: 'Our kind of adventure', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: 'soft-days', title: 'Soft Days', caption: 'Slow moments, warm hearts', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: 'favorite-smile', title: 'That Smile', caption: 'An instant favorite', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: 'forever', title: 'To Be Continued', caption: 'More memories ahead', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+  { id: 'aa', title: 'Somewhere Together', caption: 'Our kind of adventure', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: 'bb', title: 'Soft Days', caption: 'Slow moments, warm hearts', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: 'cc', title: 'That Smile', caption: 'An instant favorite', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: 'dd', title: 'To Be Continued', caption: 'More memories ahead', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+];
 
 interface LibraryViewProps {
   currentTrackIndex: number;
@@ -22,12 +37,12 @@ export function LibraryView({
   onToggleTrackFavorite,
 }: LibraryViewProps) {
   const [filter, setFilter] = useState<LibraryFilter>('all');
-  const [sortMode, setSortMode] = useState<LibrarySort>('Recently Added');
+  const [sortMode, setSortMode] = useState<LibrarySort>('Default');
   const [viewMode, setViewMode] = useState<LibraryViewMode>('grid');
 
   const toggleSort = () => {
     setSortMode((prev) =>
-      prev === 'Recently Added' ? 'Alphabetical' : 'Recently Added'
+      prev === 'Default' ? 'Alphabetical' : 'Default'
     );
   };
 
@@ -78,7 +93,6 @@ export function LibraryView({
         );
 
   const showPlaylistsSection = filter !== 'memories';
-  const showBottomSplit = filter === 'all' || filter === 'memories' || filter === 'favorites';
 
   return (
     <>
@@ -130,7 +144,7 @@ export function LibraryView({
             onClick={toggleSort}
             className="font-label text-label-sm text-on-surface-variant whitespace-nowrap px-2 py-1"
           >
-            {sortMode === 'Recently Added' ? 'Recent' : 'A–Z'}
+            {sortMode === 'Default' ? 'Recent' : 'A–Z'}
           </button>
         </div>
       </header>
@@ -203,45 +217,29 @@ export function LibraryView({
           </section>
         )}
 
-        {/* Favorite Memories */}
-        <section aria-labelledby="m-favorites-heading">
-          <h2
-            id="m-favorites-heading"
-            className="font-title text-title-lg text-on-surface mb-2"
-          >
-            Favorite Memories
-          </h2>
-          <div className="rounded-md bg-surface-container p-2 flex flex-col gap-1">
-            {FEATURED_MEMORIES.slice(0, 2).map((mem) => (
-              <button
-                key={mem.id}
-                type="button"
-                onClick={() => onSelectTrack(mem.linkedTrackIndex)}
-                className="flex items-center justify-between gap-2 p-1.5 rounded text-left cursor-pointer hover:bg-surface-container-high"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <ArtworkImage
-                    src={mem.art}
-                    alt={mem.title}
-                    fallbackGradient={mem.fallbackGradient}
-                    className="w-12 h-12 rounded object-cover shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-title text-title-md text-on-surface truncate">
-                      {mem.title}
-                    </p>
-                    <p className="font-body text-body-sm text-on-surface-variant truncate">
-                      {mem.dateLabel} •{' '}
-                      {mem.id === 'botanical-walk'
-                        ? 'A Thousand Moments'
-                        : mem.playlistName}
-                    </p>
-                  </div>
+        {/* Gallery Collection */}
+        <section aria-labelledby="m-gallery-heading">
+          <div className="flex items-end justify-between mb-3">
+            <div>
+              <p className="font-label text-label-sm uppercase tracking-[0.18em] text-primary mb-1">Captured in little moments</p>
+              <h2 id="m-gallery-heading" className="font-title text-title-lg text-on-surface">Gallery Collection</h2>
+            </div>
+            <span className="font-label text-label-sm text-on-surface-variant">06 memories</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {GALLERY_PLACEHOLDERS.map((photo) => (
+              <div key={photo.id} className="group overflow-hidden rounded-xl border border-white/5 bg-surface-container">
+                <div className={`relative aspect-[4/5] overflow-hidden bg-gradient-to-br ${photo.gradient}`}>
+                  <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 25% 20%, rgba(255,255,255,.5), transparent 35%), linear-gradient(145deg, transparent 35%, rgba(0,0,0,.5))' }} />
+                  <span className="material-symbols-outlined absolute inset-0 flex items-center justify-center text-4xl text-white/65">{photo.icon}</span>
+                  <span className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/25 px-2 py-1 font-label text-[9px] uppercase tracking-widest text-white/80">Photo soon</span>
                 </div>
-                <span className="material-symbols-outlined text-title-lg text-primary material-fill shrink-0">
-                  favorite
-                </span>
-              </button>
+                <div className="p-3">
+                  <p className="font-title text-title-md text-on-surface truncate">{photo.title}</p>
+                  <p className="mt-0.5 font-body text-body-sm text-on-surface-variant">{photo.caption}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -490,104 +488,45 @@ export function LibraryView({
           </section>
         )}
 
-        {/* Recently Added & Favorite Memories */}
-        {showBottomSplit && (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md text-on-surface">
-                Recently Added
-              </h2>
-              <div className="rounded-md bg-surface-container p-4 flex flex-col gap-2 flex-1">
-                <button
-                  type="button"
-                  onClick={() => onSelectTrack(4)}
-                  className="flex items-center justify-between gap-4 p-2 rounded hover:bg-surface-container-high cursor-pointer text-left transition-colors duration-150"
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <ArtworkImage
-                      src={PLAYLIST_TRACKS[4].art}
-                      alt={PLAYLIST_TRACKS[4].title}
-                      fallbackGradient={PLAYLIST_TRACKS[4].fallbackGradient}
-                      className="w-12 h-12 rounded object-cover shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="font-title text-title-md text-on-surface truncate">
-                        From Stardust to Bloom
-                      </p>
-                      <p className="font-body text-body-sm text-on-surface-variant">
-                        Added today • Birthday Edition
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-label text-label-sm text-primary uppercase shrink-0">
-                    New
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectTrack(3)}
-                  className="flex items-center justify-between gap-4 p-2 rounded hover:bg-surface-container-high cursor-pointer text-left transition-colors duration-150"
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <ArtworkImage
-                      src={PLAYLIST_TRACKS[3].art}
-                      alt={PLAYLIST_TRACKS[3].title}
-                      fallbackGradient={PLAYLIST_TRACKS[3].fallbackGradient}
-                      className="w-12 h-12 rounded object-cover shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="font-title text-title-md text-on-surface truncate">
-                        The Way You Make Me Feel
-                      </p>
-                      <p className="font-body text-body-sm text-on-surface-variant">
-                        Added 2 days ago • 10 tracks
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
-                    36 min
-                  </span>
-                </button>
-              </div>
-            </div>
+{/* Gallery Collection */}
+<section aria-labelledby="collection-heading">
+  <div className="flex items-center justify-between mb-4">
+    <h2
+      id="collection-heading"
+      className="font-headline text-headline-md text-on-surface"
+    >
+      Gallery Collection
+    </h2>
+    <span className="font-label text-label-md text-on-surface-variant tabular-nums">
+      {GALLERY_PLACEHOLDERS.length} {GALLERY_PLACEHOLDERS.length === 1 ? 'memory' : 'memories'}
+    </span>
+  </div>
 
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md text-on-surface">
-                Favorite Memories
-              </h2>
-              <div className="rounded-md bg-surface-container p-4 flex flex-col gap-2 flex-1">
-                {FEATURED_MEMORIES.slice(0, 2).map((mem) => (
-                  <button
-                    key={mem.id}
-                    type="button"
-                    onClick={() => onSelectTrack(mem.linkedTrackIndex)}
-                    className="flex items-center justify-between gap-4 p-2 rounded hover:bg-surface-container-high cursor-pointer text-left transition-colors duration-150"
-                  >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <ArtworkImage
-                        src={mem.art}
-                        alt={mem.title}
-                        fallbackGradient={mem.fallbackGradient}
-                        className="w-12 h-12 rounded object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="font-title text-title-md text-on-surface truncate">
-                          {mem.title}
-                        </p>
-                        <p className="font-body text-body-sm text-on-surface-variant">
-                          Saved memory • {mem.dateLabel}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="material-symbols-outlined text-title-lg text-primary material-fill shrink-0">
-                      favorite
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
+    {GALLERY_PLACEHOLDERS.map((photo) => (
+      <button
+        key={photo.id}
+        type="button"
+        onClick={() => onSelectPhoto?.(photo.id)}
+        className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {/* Placeholder / Thumbnail Image */}
+        <div className={`relative aspect-square w-full rounded-lg mb-4 overflow-hidden bg-gradient-to-br ${photo.gradient} flex items-center justify-center`}>
+          <span className="material-symbols-outlined text-4xl text-white/80 select-none">
+            {photo.icon}
+          </span>
+        </div>
+
+        <h3 className="font-title text-title-md truncate w-full text-on-surface group-hover:text-primary transition-colors">
+          {photo.title}
+        </h3>
+        <p className="font-body text-body-sm text-on-surface-variant line-clamp-1">
+          {photo.caption}
+        </p>
+      </button>
+    ))}
+  </div>
+</section>
       </div>
     </>
   );

@@ -1,6 +1,5 @@
 import {
   ART_URLS,
-  FEATURED_MEMORIES,
   PLAYLIST_TRACKS,
 } from '../data/musicData';
 import { ArtworkImage } from './ArtworkImage';
@@ -10,6 +9,7 @@ interface HomeViewProps {
   isPlaying: boolean;
   onSelectTrack: (index: number) => void;
   onOpenWrapped: () => void;
+  onOpenNote: (index: number) => void;
 }
 
 export function HomeView({
@@ -17,6 +17,7 @@ export function HomeView({
   isPlaying,
   onSelectTrack,
   onOpenWrapped,
+  onOpenNote,
 }: HomeViewProps) {
   // Desktop 3x2 grid order from design: [4, 0, 1, 2, 3] + Birthday Wrapped Story
   const desktopQuickOrder = [4, 0, 1, 2, 3];
@@ -321,19 +322,19 @@ export function HomeView({
           </div>
         </section>
 
-        {/* Featured Memories & Birthday Wrapped Split */}
+        {/* Featured Notes & Birthday Wrapped Split */}
         <section
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
-          aria-labelledby="memories-heading"
+          aria-labelledby="notes-heading"
         >
-          {/* Featured Memories (7 cols) */}
+          {/* Featured Notes (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <h2
-                id="memories-heading"
+                id="notes-heading"
                 className="font-headline text-headline-md text-on-surface"
               >
-                Featured Memories
+                Featured Notes
               </h2>
               <span className="font-body text-body-sm text-on-surface-variant whitespace-nowrap">
                 Liner notes
@@ -341,35 +342,31 @@ export function HomeView({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
-              {FEATURED_MEMORIES.slice(0, 2).map((mem) => (
+              {[
+                { id: 'birthday-letter', eyebrow: 'A LITTLE NOTE FOR YOU', title: 'Happy Birthday!', meta: 'A letter from the heart', description: 'A few words to make your day a little brighter.', icon: 'mail' },
+                { id: 'birthday-wish', eyebrow: 'A WISH FOR YOU', title: 'For the Year Ahead', meta: 'A new chapter begins', description: 'Little wishes for all the beautiful things ahead.', icon: 'auto_awesome' },
+              ].map((note, index) => (
                 <button
-                  key={mem.id}
+                  key={note.id}
                   type="button"
-                  onClick={() => onSelectTrack(mem.linkedTrackIndex)}
-                  className="text-left rounded-md bg-surface-container p-4 flex flex-col justify-between gap-4 hover:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  onClick={() => onOpenNote(index)}
+                  aria-label={`Open note: ${note.title}`}
+                  className="group text-left rounded-md bg-surface-container p-4 flex flex-col justify-between gap-4 hover:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <div className="flex items-start gap-4 min-w-0 w-full">
-                    <ArtworkImage
-                      src={mem.art}
-                      alt={`${mem.title} memory`}
-                      fallbackGradient={mem.fallbackGradient}
-                      className="w-16 h-16 rounded object-cover shrink-0"
-                    />
+                    <span className="w-16 h-16 rounded bg-gradient-to-br from-emerald-900 via-green-950 to-neutral-900 text-primary shrink-0 flex items-center justify-center shadow-inner">
+                      <span className="material-symbols-outlined text-3xl material-fill">{note.icon}</span>
+                    </span>
                     <div className="min-w-0">
-                      <span className="font-label text-label-sm text-primary uppercase block">
-                        {mem.trackNumberLabel}
-                      </span>
-                      <h3 className="font-title text-title-md text-on-surface truncate">
-                        {mem.title}
-                      </h3>
-                      <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
-                        {mem.dateLabel} • {mem.duration}
-                      </p>
+                      <span className="font-label text-label-sm text-primary uppercase block">{note.eyebrow}</span>
+                      <h3 className="font-title text-title-md text-on-surface truncate">{note.title}</h3>
+                      <p className="font-body text-body-sm text-on-surface-variant">{note.meta}</p>
                     </div>
                   </div>
-                  <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-                    {mem.description}
-                  </p>
+                  <div className="flex items-end justify-between gap-3">
+                    <p className="font-body text-body-sm text-on-surface-variant text-pretty">{note.description}</p>
+                    <span className="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity shrink-0">open_in_new</span>
+                  </div>
                 </button>
               ))}
             </div>

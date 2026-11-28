@@ -92,10 +92,10 @@ export function TopBar({
 
         <div className="flex items-center gap-2 rounded-full bg-sidebar p-1 pr-4 shrink-0">
           <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md">
-            L
+            K
           </span>
           <span className="font-label text-label-md text-on-surface whitespace-nowrap">
-            For You
+            keaeyyiii
           </span>
         </div>
       </div>
