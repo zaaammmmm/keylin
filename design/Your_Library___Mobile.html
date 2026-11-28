@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Library — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0fe8ce310687dfe3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1ED760',
+        'on-primary': '#000000',
+        'secondary': '#14532D',
+        'on-secondary': '#FFFFFF',
+        'surface': '#121212',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B3B3B3',
+        'sidebar': '#000000',
+        'on-sidebar': '#FFFFFF',
+        'surface-container': '#181818',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#FFFFFF',
+        'outline': '#313030',
+        'outline-variant': '#282828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface pb-36">
+    <!-- Mobile Library Header -->
+    <header class="sticky top-0 z-20 bg-surface px-md pt-lg pb-md flex flex-col gap-md border-b border-outline-variant">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg">L</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your Library</h1>
+        </div>
+        <button type="button" onclick="toggleMobileView()" aria-label="Toggle list or grid view" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface">
+          <span id="m-view-icon" class="material-symbols-outlined text-title-lg">view_list</span>
+        </button>
+      </div>
+
+      <!-- Filter & Sort Row -->
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-xs overflow-x-auto">
+          <button type="button" class="rounded-full bg-primary text-on-primary px-md py-xs font-label text-label-sm whitespace-nowrap">All</button>
+          <button type="button" class="rounded-full bg-surface-container-high text-on-surface px-md py-xs font-label text-label-sm whitespace-nowrap">Playlists</button>
+          <button type="button" class="rounded-full bg-surface-container-high text-on-surface px-md py-xs font-label text-label-sm whitespace-nowrap">Memories</button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Recent</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md pt-md flex flex-col gap-lg">
+      <!-- Playlist Collection (2-Column Album Cards) -->
+      <section aria-labelledby="m-collection-heading">
+        <h2 id="m-collection-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-sm">Playlist Collection</h2>
+
+        <div id="m-library-grid" class="grid grid-cols-2 gap-md">
+          <a href="#stardust" onclick="event.preventDefault(); selectMobileTrack(4);" class="flex flex-col rounded bg-surface-container p-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc" alt="From Stardust to Bloom" class="aspect-square w-full rounded object-cover mb-sm" data-stitch-original-src="43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">From Stardust to Bloom</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">18 tracks • Birthday</p>
+          </a>
+
+          <a href="#universe" onclick="event.preventDefault(); selectMobileTrack(0);" class="flex flex-col rounded bg-surface-container p-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y" alt="Our Little Universe" class="aspect-square w-full rounded object-cover mb-sm" data-stitch-original-src="ea339c3a27480e55===../../images/art_our_little_universe.jpg">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Our Little Universe</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12 tracks • Playlist</p>
+          </a>
+
+          <a href="#remind" onclick="event.preventDefault(); selectMobileTrack(1);" class="flex flex-col rounded bg-surface-container p-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo" alt="Songs That Remind Me of You" class="aspect-square w-full rounded object-cover mb-sm" data-stitch-original-src="f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Songs That Remind Me of You</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14 tracks • Playlist</p>
+          </a>
+
+          <a href="#moments" onclick="event.preventDefault(); selectMobileTrack(2);" class="flex flex-col rounded bg-surface-container p-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88" alt="A Thousand Little Moments" class="aspect-square w-full rounded object-cover mb-sm" data-stitch-original-src="a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">A Thousand Little Moments</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">16 tracks • Playlist</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Favorite Memories -->
+      <section aria-labelledby="m-favorites-heading">
+        <h2 id="m-favorites-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-sm">Favorite Memories</h2>
+        <div class="rounded-md bg-surface-container p-sm flex flex-col gap-xs">
+          <div onclick="selectMobileTrack(0)" class="flex items-center justify-between gap-sm p-xs rounded cursor-pointer">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y" alt="Midnight Rooftop" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="ea339c3a27480e55===../../images/art_our_little_universe.jpg">
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Midnight Rooftop</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Oct 14 • Our Little Universe</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </div>
+
+          <div onclick="selectMobileTrack(2)" class="flex items-center justify-between gap-sm p-xs rounded cursor-pointer">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88" alt="Botanical Walk" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg">
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Botanical Walk</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">May 22 • A Thousand Moments</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Bottom Mini-Player + Mobile Bottom Navigation -->
+    <div class="fixed bottom-0 inset-x-0 z-30 flex flex-col">
+      <div class="mx-sm mb-xs rounded-md bg-surface-container-high p-sm flex items-center justify-between gap-sm shadow-lg border border-outline">
+        <div class="flex items-center gap-sm min-w-0">
+          <img id="m-player-art" src="https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc" alt="Now playing" class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+          <div class="min-w-0">
+            <p id="m-player-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">From Stardust to Bloom</p>
+            <p id="m-player-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Recorded for your birthday</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-sm shrink-0">
+          <button type="button" aria-label="Favorite" class="w-10 h-10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+          <button type="button" aria-label="Play or pause" onclick="toggleMobilePlay()" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span id="m-play-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Mobile navigation" class="bg-sidebar border-t border-outline-variant px-md py-sm">
+        <ul class="grid grid-cols-4 items-center">
+          <li>
+            <a href="#home" class="flex flex-col items-center gap-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-md">home</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#search" class="flex flex-col items-center gap-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-md">search</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Search</span>
+            </a>
+          </li>
+          <li>
+            <a href="#library" aria-current="page" class="flex flex-col items-center gap-xs text-on-sidebar">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">library_music</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+            </a>
+          </li>
+          <li>
+            <a href="#wrapped" class="flex flex-col items-center gap-xs text-primary">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Wrapped</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="ea339c3a27480e55===../../images/art_our_little_universe.jpg|||f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg|||a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg|||e190fc31d8d72f39===../../images/art_way_you_make_me_feel.jpg|||43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+    const mTracks = [
+      { title: 'Our Little Universe', sub: 'Late-night drives • Chapter I', art: 'https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y' },
+      { title: 'Songs That Remind Me of You', sub: 'Every melody • Chapter II', art: 'https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo' },
+      { title: 'A Thousand Little Moments', sub: 'Quiet mornings • Chapter III', art: 'https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88' },
+      { title: 'The Way You Make Me Feel', sub: 'Golden hour • Chapter IV', art: 'https://lh3.googleusercontent.com/aida/ALJJyrBBMg95Q6FscsFR2DVmmOyfrR6RrI4yWU6LxB2r5L7B7XE_y8lqD1gzIQIxTNjq64Q9Z_puAjM5K2DuMkA4rQ91B9kStzoJrJyIez8eVSWu0eyd5y8Y1afdfVSboWBBweuL3dxHJyubwrqSOpRmnBX9Hqz3VSLIdskxGK8fSFJYubj51GwQL0kpRSh2ac4H125dzHsZwp7sxRS5uSEELw4gScYaRwAehQGbq_3xJZHsZfbUvZcGhOrE2glRbiIhqFbY' },
+      { title: 'From Stardust to Bloom', sub: 'Recorded for your birthday', art: 'https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc' }
+    ];
+    let mPlaying = true;
+    let isGrid = true;
+    function selectMobileTrack(idx) {
+      const t = mTracks[idx];
+      document.getElementById('m-player-title').textContent = t.title;
+      document.getElementById('m-player-sub').textContent = t.sub;
+      document.getElementById('m-player-art').src = t.art;
+      mPlaying = true;
+      document.getElementById('m-play-icon').textContent = 'pause';
+    }
+    function toggleMobilePlay() {
+      mPlaying = !mPlaying;
+      document.getElementById('m-play-icon').textContent = mPlaying ? 'pause' : 'play_arrow';
+    }
+    function toggleMobileView() {
+      isGrid = !isGrid;
+      const g = document.getElementById('m-library-grid');
+      const icon = document.getElementById('m-view-icon');
+      if (isGrid) {
+        g.className = 'grid grid-cols-2 gap-md';
+        icon.textContent = 'view_list';
+      } else {
+        g.className = 'grid grid-cols-1 gap-sm';
+        icon.textContent = 'grid_view';
+      }
+    }
+  </script>
+
+
+</body></html>

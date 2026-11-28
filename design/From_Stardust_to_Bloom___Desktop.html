@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Stardust to Bloom — Desktop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0fe8ce310687dfe3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1ED760',
+        'on-primary': '#000000',
+        'secondary': '#14532D',
+        'on-secondary': '#FFFFFF',
+        'surface': '#121212',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B3B3B3',
+        'sidebar': '#000000',
+        'on-sidebar': '#FFFFFF',
+        'surface-container': '#181818',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#FFFFFF',
+        'outline': '#313030',
+        'outline-variant': '#282828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-sidebar text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-sidebar">
+    <!-- Main 2-column workspace above persistent player -->
+    <div class="flex flex-1 min-h-0">
+
+      <!-- Left Sidebar (#000000) -->
+      <aside class="hidden md:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col justify-between p-md border-r border-outline-variant">
+        <div class="flex flex-col gap-lg">
+          <!-- Brand Logo -->
+          <div class="flex items-center gap-sm px-sm pt-xs">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+            </span>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar tracking-tight leading-tight">FROM STARDUST</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">TO BLOOM</p>
+            </div>
+          </div>
+
+          <!-- Primary Navigation -->
+          <nav aria-label="Main menu">
+            <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-xs">
+              <li>
+                <a href="#home" aria-current="page" class="flex items-center gap-md px-sm py-sm rounded bg-surface-container text-on-sidebar">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+                </a>
+              </li>
+              <li>
+                <a href="#search" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-variant hover:text-on-sidebar transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+                </a>
+              </li>
+              <li>
+                <a href="#library" class="flex items-center gap-md px-sm py-sm rounded text-on-surface-variant hover:text-on-sidebar transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_music</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Your Library</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Personalized Playlists -->
+          <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between px-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Personal Playlists</span>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">auto_awesome</span>
+            </div>
+            <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="flex flex-col gap-xs">
+              <li>
+                <button type="button" onclick="selectTrack(0)" class="w-full text-left px-sm py-xs rounded text-on-surface-variant hover:text-on-sidebar hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="body-md" class="font-body text-body-md block truncate">Our Little Universe</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" onclick="selectTrack(1)" class="w-full text-left px-sm py-xs rounded text-on-surface-variant hover:text-on-sidebar hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="body-md" class="font-body text-body-md block truncate">Songs That Remind Me of You</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" onclick="selectTrack(2)" class="w-full text-left px-sm py-xs rounded text-on-surface-variant hover:text-on-sidebar hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="body-md" class="font-body text-body-md block truncate">A Thousand Little Moments</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" onclick="selectTrack(3)" class="w-full text-left px-sm py-xs rounded text-on-surface-variant hover:text-on-sidebar hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="body-md" class="font-body text-body-md block truncate">The Way You Make Me Feel</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" onclick="selectTrack(4)" class="w-full text-left px-sm py-xs rounded text-primary bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg block truncate">From Stardust to Bloom</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Subtle Dedication Note at Bottom of Sidebar -->
+        <div class="rounded-md bg-surface-container p-md border border-outline-variant">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase mb-xs">Birthday Edition</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">A playlist made of memories, just for you.</p>
+        </div>
+      </aside>
+
+      <!-- Main Content (#121212) -->
+      <main class="flex-1 bg-surface text-on-surface overflow-y-auto pb-2xl">
+        <!-- Top Navigation -->
+        <header class="sticky top-0 z-20 flex items-center justify-between gap-sm px-md md:px-lg py-md bg-surface border-b border-outline-variant">
+          <div class="flex items-center gap-sm shrink-0">
+            <button data-component-id="button-icon-subtle" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sidebar text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg">chevron_left</span>
+            </button>
+            <button data-component-id="button-icon-subtle" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go forward" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sidebar text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-sm md:gap-md shrink-0">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openWrappedModal()" class="inline-flex items-center gap-sm rounded-full bg-secondary text-on-secondary px-md py-sm whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Birthday Wrapped</span>
+            </button>
+
+            <div class="flex items-center gap-sm rounded-full bg-sidebar p-xs pr-md shrink-0">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md">L</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">For You</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="px-md md:px-lg pt-lg flex flex-col gap-xl max-w-6xl">
+          <!-- Personalized Greeting & Recently Played Quick Grid -->
+          <section aria-labelledby="greeting-heading">
+            <div class="flex flex-wrap items-center justify-between gap-sm mb-md">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase mb-xs">Made for Your Birthday</p>
+                <h1 id="greeting-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Good evening, Starlight</h1>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Recently played • 5 personal mixes</span>
+            </div>
+
+            <!-- 3x2 Quick-Access Recently Played Tiles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+              <div role="button" tabindex="0" onclick="selectTrack(4)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc" alt="From Stardust to Bloom" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">From Stardust to Bloom</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-card-hover shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </span>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectTrack(0)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y" alt="Our Little Universe" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="ea339c3a27480e55===../../images/art_our_little_universe.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Our Little Universe</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-card-hover shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </span>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectTrack(1)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo" alt="Songs That Remind Me of You" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Songs That Remind Me of You</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-card-hover shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </span>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectTrack(2)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88" alt="A Thousand Little Moments" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">A Thousand Little Moments</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-card-hover shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </span>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectTrack(3)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBMg95Q6FscsFR2DVmmOyfrR6RrI4yWU6LxB2r5L7B7XE_y8lqD1gzIQIxTNjq64Q9Z_puAjM5K2DuMkA4rQ91B9kStzoJrJyIez8eVSWu0eyd5y8Y1afdfVSboWBBweuL3dxHJyubwrqSOpRmnBX9Hqz3VSLIdskxGK8fSFJYubj51GwQL0kpRSh2ac4H125dzHsZwp7sxRS5uSEELw4gScYaRwAehQGbq_3xJZHsZfbUvZcGhOrE2glRbiIhqFbY" alt="The Way You Make Me Feel" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="e190fc31d8d72f39===../../images/art_way_you_make_me_feel.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">The Way You Make Me Feel</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary opacity-0 group-hover:opacity-100 transition-opacity duration-card-hover shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </span>
+              </div>
+
+              <div role="button" tabindex="0" onclick="openWrappedModal()" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between gap-md rounded bg-surface-container-high overflow-hidden transition-colors duration-card-hover ease-card-hover hover:bg-outline cursor-pointer pr-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJHvWbVHuK4TTxI4HP8gLgWscfBVNqtmVhC55jc9Ni8DG0xzqr9sEg60u-rvrk_3ne7ZiuVf2H2mAtBF6O8Gl5brcOl6cMwJX_coAuOofPBb53OMMcggUdc5i2JTDyXlxbxzp6C-dxBX6-xMhPLx2n4er49Mnp4CW9wQ0ubugvaqC-_vhz8WJV737lI1wasBxmAPh6E2AitpxNQyf5ABeOY1PIv5GlbbIkHk25MtvnQREEAORTkO-moSbaBg" alt="Birthday Wrapped" class="w-16 h-16 shrink-0 object-cover" data-stitch-original-src="8a7e1924afa2b631===../../images/art_birthday_wrapped.jpg">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Birthday Wrapped Story</h3>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Made for You: 5 Personal Playlists Grid -->
+          <section aria-labelledby="made-for-you-heading">
+            <div class="flex items-center justify-between gap-sm mb-md">
+              <h2 id="made-for-you-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Made for You</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant whitespace-nowrap">5 curated chapters</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md items-stretch">
+              <!-- Playlist 1 -->
+              <a href="#our-little-universe" onclick="event.preventDefault(); selectTrack(0);" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded bg-surface-container p-md transition-colors duration-card-hover ease-card-hover hover:bg-surface-container-high">
+                <div class="relative aspect-square w-full rounded bg-surface-container-high mb-md overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y" alt="Our Little Universe album cover" class="w-full h-full object-cover" data-stitch-original-src="ea339c3a27480e55===../../images/art_our_little_universe.jpg">
+                  <span class="absolute bottom-sm right-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg opacity-0 translate-y-1 transition-all duration-card-hover ease-card-hover group-hover:opacity-100 group-hover:translate-y-0">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container truncate">Our Little Universe</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Late-night drives and quiet stargazing together.</p>
+                </header>
+              </a>
+
+              <!-- Playlist 2 -->
+              <a href="#songs-that-remind-me" onclick="event.preventDefault(); selectTrack(1);" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded bg-surface-container p-md transition-colors duration-card-hover ease-card-hover hover:bg-surface-container-high">
+                <div class="relative aspect-square w-full rounded bg-surface-container-high mb-md overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo" alt="Songs That Remind Me of You album cover" class="w-full h-full object-cover" data-stitch-original-src="f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg">
+                  <span class="absolute bottom-sm right-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg opacity-0 translate-y-1 transition-all duration-card-hover ease-card-hover group-hover:opacity-100 group-hover:translate-y-0">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container truncate">Songs That Remind Me of You</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Every melody that brings your smile to mind.</p>
+                </header>
+              </a>
+
+              <!-- Playlist 3 -->
+              <a href="#thousand-moments" onclick="event.preventDefault(); selectTrack(2);" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded bg-surface-container p-md transition-colors duration-card-hover ease-card-hover hover:bg-surface-container-high">
+                <div class="relative aspect-square w-full rounded bg-surface-container-high mb-md overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88" alt="A Thousand Little Moments album cover" class="w-full h-full object-cover" data-stitch-original-src="a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg">
+                  <span class="absolute bottom-sm right-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg opacity-0 translate-y-1 transition-all duration-card-hover ease-card-hover group-hover:opacity-100 group-hover:translate-y-0">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container truncate">A Thousand Little Moments</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Coffee mornings, rainy walks, and small laughs.</p>
+                </header>
+              </a>
+
+              <!-- Playlist 4 -->
+              <a href="#way-you-make-me-feel" onclick="event.preventDefault(); selectTrack(3);" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded bg-surface-container p-md transition-colors duration-card-hover ease-card-hover hover:bg-surface-container-high">
+                <div class="relative aspect-square w-full rounded bg-surface-container-high mb-md overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBMg95Q6FscsFR2DVmmOyfrR6RrI4yWU6LxB2r5L7B7XE_y8lqD1gzIQIxTNjq64Q9Z_puAjM5K2DuMkA4rQ91B9kStzoJrJyIez8eVSWu0eyd5y8Y1afdfVSboWBBweuL3dxHJyubwrqSOpRmnBX9Hqz3VSLIdskxGK8fSFJYubj51GwQL0kpRSh2ac4H125dzHsZwp7sxRS5uSEELw4gScYaRwAehQGbq_3xJZHsZfbUvZcGhOrE2glRbiIhqFbY" alt="The Way You Make Me Feel album cover" class="w-full h-full object-cover" data-stitch-original-src="e190fc31d8d72f39===../../images/art_way_you_make_me_feel.jpg">
+                  <span class="absolute bottom-sm right-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg opacity-0 translate-y-1 transition-all duration-card-hover ease-card-hover group-hover:opacity-100 group-hover:translate-y-0">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container truncate">The Way You Make Me Feel</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Warmth, calm, and golden-hour stillness.</p>
+                </header>
+              </a>
+
+              <!-- Playlist 5 -->
+              <a href="#from-stardust-to-bloom" onclick="event.preventDefault(); selectTrack(4);" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full rounded bg-surface-container p-md transition-colors duration-card-hover ease-card-hover hover:bg-surface-container-high">
+                <div class="relative aspect-square w-full rounded bg-surface-container-high mb-md overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc" alt="From Stardust to Bloom album cover" class="w-full h-full object-cover" data-stitch-original-src="43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+                  <span class="absolute bottom-sm right-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg opacity-0 translate-y-1 transition-all duration-card-hover ease-card-hover group-hover:opacity-100 group-hover:translate-y-0">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container truncate">From Stardust to Bloom</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">The signature birthday mix—your story in sound.</p>
+                </header>
+              </a>
+            </div>
+          </section>
+
+          <!-- Featured Memories & Birthday Wrapped Split -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch" aria-labelledby="memories-heading">
+            <!-- Featured Memories (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 id="memories-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Featured Memories</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Liner notes</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md flex-1">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container p-md flex flex-col justify-between gap-md hover:bg-surface-container-high transition-colors duration-card-hover">
+                  <div class="flex items-start gap-md min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y" alt="Midnight Rooftop memory" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="ea339c3a27480e55===../../images/art_our_little_universe.jpg">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase block">Track 01</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Midnight Rooftop</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Oct 14 • 03:42</p>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">The night we stayed up watching city lights fade into quiet stars.</p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container p-md flex flex-col justify-between gap-md hover:bg-surface-container-high transition-colors duration-card-hover">
+                  <div class="flex items-start gap-md min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88" alt="Botanical Walk memory" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase block">Track 07</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Botanical Walk</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">May 22 • 04:11</p>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Warm afternoon rain, shared headphones, and unhurried conversation.</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Birthday Wrapped Feature Card (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Birthday Wrapped</h2>
+              </div>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex-1 rounded-md bg-secondary p-lg text-on-secondary flex flex-col justify-between gap-md relative overflow-hidden">
+                <div class="flex items-start justify-between gap-md">
+                  <div class="min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase block">Interactive Story</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-secondary mt-xs">Your Year in Bloom</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-90 mt-sm text-pretty">
+                      365 days of shared songs, 5 custom playlists, and one final birthday note waiting at the end.
+                    </p>
+                  </div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJHvWbVHuK4TTxI4HP8gLgWscfBVNqtmVhC55jc9Ni8DG0xzqr9sEg60u-rvrk_3ne7ZiuVf2H2mAtBF6O8Gl5brcOl6cMwJX_coAuOofPBb53OMMcggUdc5i2JTDyXlxbxzp6C-dxBX6-xMhPLx2n4er49Mnp4CW9wQ0ubugvaqC-_vhz8WJV737lI1wasBxmAPh6E2AitpxNQyf5ABeOY1PIv5GlbbIkHk25MtvnQREEAORTkO-moSbaBg" alt="Birthday Wrapped cover" class="w-20 h-24 rounded object-cover shrink-0 shadow-lg" data-stitch-original-src="8a7e1924afa2b631===../../images/art_birthday_wrapped.jpg">
+                </div>
+                <footer class="flex items-center gap-md">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openWrappedModal()" class="inline-flex items-center gap-sm rounded-full bg-primary text-on-primary px-lg py-sm whitespace-nowrap transition-transform duration-state-change ease-state-change hover:scale-105">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Story</span>
+                    <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+                  </button>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary opacity-80 tabular-nums whitespace-nowrap">4 chapters</span>
+                </footer>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Persistent Bottom Music Player (#000000) -->
+    <footer class="mt-auto z-30 bg-sidebar border-t border-outline-variant px-md py-sm">
+      <div class="grid grid-cols-12 items-center gap-md">
+        <!-- Now Playing: Artwork + Title + Personal Message -->
+        <div class="col-span-6 md:col-span-4 flex items-center gap-md min-w-0">
+          <img id="player-art" src="https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc" alt="Now playing artwork" class="w-14 h-14 rounded-sm object-cover shrink-0" data-stitch-original-src="43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+          <div class="min-w-0">
+            <p id="player-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">From Stardust to Bloom</p>
+            <p id="player-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Recorded for your birthday • Chapter V</p>
+          </div>
+          <button type="button" aria-label="Favorite track" onclick="toggleFavorite(this)" class="text-primary hover:scale-105 transition-transform duration-state-change shrink-0 ml-xs">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+        </div>
+
+        <!-- Center Transport Controls + Progress Bar -->
+        <div class="col-span-6 md:col-span-5 flex flex-col items-end md:items-center gap-xs">
+          <div class="flex items-center gap-md">
+            <button type="button" aria-label="Shuffle" class="hidden sm:inline-flex text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">shuffle</span>
+            </button>
+            <button type="button" aria-label="Previous track" onclick="prevTrack()" class="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md">skip_previous</span>
+            </button>
+            <button id="play-pause-btn" data-component-id="button-icon-player" data-component-type="button" data-component-variant="icon" type="button" aria-label="Play or pause" onclick="togglePlay()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-on-surface text-sidebar hover:scale-105 transition-transform duration-state-change">
+              <span id="play-pause-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+            </button>
+            <button type="button" aria-label="Next track" onclick="nextTrack()" class="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md">skip_next</span>
+            </button>
+            <button type="button" aria-label="Repeat" class="hidden sm:inline-flex text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">repeat</span>
+            </button>
+          </div>
+
+          <div class="hidden md:flex w-full max-w-md items-center gap-sm">
+            <span id="time-elapsed" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">1:42</span>
+            <div onclick="seekProgress(event)" class="flex-1 h-1.5 rounded-full bg-surface-container-high cursor-pointer overflow-hidden group">
+              <div id="progress-fill" class="h-full w-2/5 rounded-full bg-primary"></div>
+            </div>
+            <span id="time-total" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">3:58</span>
+          </div>
+        </div>
+
+        <!-- Right Volume & Story Controls -->
+        <div class="hidden md:flex col-span-3 items-center justify-end gap-sm">
+          <button type="button" aria-label="Open liner notes" onclick="openWrappedModal()" class="text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg">menu_book</span>
+          </button>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">volume_up</span>
+          <div class="w-24 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div class="h-full w-3/4 rounded-full bg-on-surface"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive Birthday Wrapped Modal -->
+  <div id="wrapped-modal" class="hidden fixed inset-0 z-50 bg-sidebar/90 flex items-center justify-center p-lg">
+    <div class="w-full max-w-lg rounded-lg bg-secondary text-on-secondary p-xl flex flex-col gap-lg shadow-2xl border border-outline">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Birthday Wrapped • Final Note</span>
+        <button type="button" aria-label="Close story" onclick="closeWrappedModal()" class="w-8 h-8 rounded-full bg-sidebar text-on-surface flex items-center justify-center hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJHvWbVHuK4TTxI4HP8gLgWscfBVNqtmVhC55jc9Ni8DG0xzqr9sEg60u-rvrk_3ne7ZiuVf2H2mAtBF6O8Gl5brcOl6cMwJX_coAuOofPBb53OMMcggUdc5i2JTDyXlxbxzp6C-dxBX6-xMhPLx2n4er49Mnp4CW9wQ0ubugvaqC-_vhz8WJV737lI1wasBxmAPh6E2AitpxNQyf5ABeOY1PIv5GlbbIkHk25MtvnQREEAORTkO-moSbaBg" alt="Birthday Wrapped" class="w-28 h-36 rounded object-cover shrink-0 shadow-lg" data-stitch-original-src="8a7e1924afa2b631===../../images/art_birthday_wrapped.jpg">
+        <div class="flex flex-col gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary">From Stardust to Bloom</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-90 text-pretty">
+            Happy Birthday. Every song in this collection marks a moment where you made ordinary days feel luminous. Here is to every chapter still ahead of us.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-md">
+        <button type="button" onclick="closeWrappedModal(); selectTrack(4);" class="inline-flex items-center gap-sm rounded-full bg-primary text-on-primary px-lg py-sm hover:scale-105 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Play Our Song</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="ea339c3a27480e55===../../images/art_our_little_universe.jpg|||f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg|||a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg|||e190fc31d8d72f39===../../images/art_way_you_make_me_feel.jpg|||43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+    const tracks = [
+      { title: 'Our Little Universe', subtitle: 'Late-night drives • Chapter I', art: 'https://lh3.googleusercontent.com/aida/ALJJyrDv7BWsKq-BhfC746ClPddavCwFHG290esY6lPs6sntXjuVPvj-F3vAUCVzFySlT4-xCTf8uBrTRn5zEGrTFqiLKWN5lO21AaqCvizWBhAn5ERH9sufh0Jj7f5JWTGQl5ns0YM-8uGRiOSO8n0bVrKAKlcWGJv7OyViSCyT-s26e27wwzUrfbkhKWU-dC6S10LRxa4pZEU2a5ZSGWBhuh99JHgXS2d4AS5uRgdSYpd31DeGftDc1eY4nAr3PuyvU6Y', duration: '3:42' },
+      { title: 'Songs That Remind Me of You', subtitle: 'Every melody • Chapter II', art: 'https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo', duration: '4:05' },
+      { title: 'A Thousand Little Moments', subtitle: 'Quiet mornings • Chapter III', art: 'https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88', duration: '3:28' },
+      { title: 'The Way You Make Me Feel', subtitle: 'Golden hour • Chapter IV', art: 'https://lh3.googleusercontent.com/aida/ALJJyrBBMg95Q6FscsFR2DVmmOyfrR6RrI4yWU6LxB2r5L7B7XE_y8lqD1gzIQIxTNjq64Q9Z_puAjM5K2DuMkA4rQ91B9kStzoJrJyIez8eVSWu0eyd5y8Y1afdfVSboWBBweuL3dxHJyubwrqSOpRmnBX9Hqz3VSLIdskxGK8fSFJYubj51GwQL0kpRSh2ac4H125dzHsZwp7sxRS5uSEELw4gScYaRwAehQGbq_3xJZHsZfbUvZcGhOrE2glRbiIhqFbY', duration: '4:18' },
+      { title: 'From Stardust to Bloom', subtitle: 'Recorded for your birthday • Chapter V', art: 'https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc', duration: '3:58' }
+    ];
+    let currentIndex = 4;
+    let isPlaying = true;
+
+    function selectTrack(idx) {
+      currentIndex = idx;
+      const t = tracks[currentIndex];
+      document.getElementById('player-title').textContent = t.title;
+      document.getElementById('player-subtitle').textContent = t.subtitle;
+      document.getElementById('player-art').src = t.art;
+      document.getElementById('time-total').textContent = t.duration;
+      isPlaying = true;
+      document.getElementById('play-pause-icon').textContent = 'pause';
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('play-pause-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+    }
+
+    function prevTrack() {
+      selectTrack((currentIndex - 1 + tracks.length) % tracks.length);
+    }
+
+    function nextTrack() {
+      selectTrack((currentIndex + 1) % tracks.length);
+    }
+
+    function seekProgress(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(5, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    function toggleFavorite(btn) {
+      btn.classList.toggle('text-primary');
+      btn.classList.toggle('text-on-surface-variant');
+    }
+
+    function openWrappedModal() {
+      document.getElementById('wrapped-modal').classList.remove('hidden');
+    }
+
+    function closeWrappedModal() {
+      document.getElementById('wrapped-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

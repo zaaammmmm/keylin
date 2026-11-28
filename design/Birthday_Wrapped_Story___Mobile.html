@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wrapped Story — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0fe8ce310687dfe3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1ED760',
+        'on-primary': '#000000',
+        'secondary': '#14532D',
+        'on-secondary': '#FFFFFF',
+        'surface': '#121212',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B3B3B3',
+        'sidebar': '#000000',
+        'on-sidebar': '#FFFFFF',
+        'surface-container': '#181818',
+        'on-surface-container': '#FFFFFF',
+        'surface-container-high': '#282828',
+        'on-surface-container-high': '#FFFFFF',
+        'outline': '#313030',
+        'outline-variant': '#282828',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-sidebar text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Full-Screen Storytelling Container -->
+  <div class="min-h-screen flex flex-col justify-between bg-secondary text-on-secondary p-md relative overflow-hidden">
+
+    <!-- Top Story Progress Bars & Header -->
+    <header class="relative z-10 flex flex-col gap-md pt-xs">
+      <!-- 4-Segment Progress Indicator -->
+      <div class="grid grid-cols-4 gap-xs" role="tablist" aria-label="Story chapters">
+        <button type="button" onclick="goToSlide(0)" aria-label="Chapter 1" class="h-1 rounded-full bg-on-surface transition-opacity duration-state-change" id="bar-0"></button>
+        <button type="button" onclick="goToSlide(1)" aria-label="Chapter 2" class="h-1 rounded-full bg-on-surface/35 transition-opacity duration-state-change" id="bar-1"></button>
+        <button type="button" onclick="goToSlide(2)" aria-label="Chapter 3" class="h-1 rounded-full bg-on-surface/35 transition-opacity duration-state-change" id="bar-2"></button>
+        <button type="button" onclick="goToSlide(3)" aria-label="Chapter 4" class="h-1 rounded-full bg-on-surface/35 transition-opacity duration-state-change" id="bar-3"></button>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Birthday Wrapped</p>
+            <p id="slide-chapter" data-design-text-token="label-md" class="font-label text-label-md text-on-secondary">Chapter 1 of 4</p>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon-close" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close story" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-sidebar text-on-surface">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Story Centerpiece -->
+    <main class="relative z-10 flex-1 flex flex-col justify-center gap-lg py-lg">
+      <!-- Featured Artwork Frame -->
+      <div class="w-full aspect-square max-w-xs mx-auto rounded-lg overflow-hidden shadow-2xl border border-outline bg-surface-container">
+        <img id="slide-art" src="https://lh3.googleusercontent.com/aida/ALJJyrAJHvWbVHuK4TTxI4HP8gLgWscfBVNqtmVhC55jc9Ni8DG0xzqr9sEg60u-rvrk_3ne7ZiuVf2H2mAtBF6O8Gl5brcOl6cMwJX_coAuOofPBb53OMMcggUdc5i2JTDyXlxbxzp6C-dxBX6-xMhPLx2n4er49Mnp4CW9wQ0ubugvaqC-_vhz8WJV737lI1wasBxmAPh6E2AitpxNQyf5ABeOY1PIv5GlbbIkHk25MtvnQREEAORTkO-moSbaBg" alt="Story chapter artwork" class="w-full h-full object-cover" data-stitch-original-src="8a7e1924afa2b631===../../images/art_birthday_wrapped.jpg">
+      </div>
+
+      <!-- Editorial Headline & Copy -->
+      <div class="flex flex-col gap-sm text-center px-sm">
+        <span id="slide-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">365 Days of Soundtrack</span>
+        <h1 id="slide-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-secondary text-balance">
+          A year written in shared songs.
+        </h1>
+        <p id="slide-body" data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-90 max-w-prose mx-auto text-pretty">
+          Every late-night drive, quiet morning coffee, and unplanned laugh found its way into these five playlists.
+        </p>
+      </div>
+
+      <!-- Highlight Stat Card -->
+      <div class="rounded-md bg-sidebar p-md flex items-center justify-between border border-outline">
+        <div>
+          <p id="slide-stat-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Most Played Memory</p>
+          <p id="slide-stat-value" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Our Little Universe</p>
+        </div>
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">headphones</span>
+        </span>
+      </div>
+    </main>
+
+    <!-- Touch-Friendly Bottom Navigation Controls -->
+    <footer class="relative z-10 flex items-center justify-between gap-md pt-sm pb-xs">
+      <button type="button" onclick="prevSlide()" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sidebar text-on-surface border border-outline" aria-label="Previous chapter">
+        <span class="material-symbols-outlined text-title-lg">chevron_left</span>
+      </button>
+
+      <button id="slide-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="nextSlide()" class="flex-1 inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary py-md px-lg">
+        <span id="slide-cta-label" data-design-text-token="label-lg" class="font-label text-label-lg">Next Chapter</span>
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+      </button>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="8a7e1924afa2b631===../../images/art_birthday_wrapped.jpg|||f633bd9fd775f7b1===../../images/art_songs_remind_me.jpg|||a2c83ebc7a4c3200===../../images/art_thousand_moments.jpg|||43162bbe41cd9198===../../images/art_stardust_to_bloom.jpg">
+    const slides = [
+      {
+        chapter: 'Chapter 1 of 4',
+        eyebrow: '365 Days of Soundtrack',
+        title: 'A year written in shared songs.',
+        body: 'Every late-night drive, quiet morning coffee, and unplanned laugh found its way into these five playlists.',
+        statLabel: 'Most Played Memory',
+        statValue: 'Our Little Universe',
+        art: 'https://lh3.googleusercontent.com/aida/ALJJyrAJHvWbVHuK4TTxI4HP8gLgWscfBVNqtmVhC55jc9Ni8DG0xzqr9sEg60u-rvrk_3ne7ZiuVf2H2mAtBF6O8Gl5brcOl6cMwJX_coAuOofPBb53OMMcggUdc5i2JTDyXlxbxzp6C-dxBX6-xMhPLx2n4er49Mnp4CW9wQ0ubugvaqC-_vhz8WJV737lI1wasBxmAPh6E2AitpxNQyf5ABeOY1PIv5GlbbIkHk25MtvnQREEAORTkO-moSbaBg',
+        cta: 'Next Chapter'
+      },
+      {
+        chapter: 'Chapter 2 of 4',
+        eyebrow: 'Top Sound',
+        title: 'Songs That Remind Me of You.',
+        body: 'Played 48 times on rainy evenings—because every chorus still sounds like your voice.',
+        statLabel: 'Signature Track',
+        statValue: 'Midnight Rooftop • 3:42',
+        art: 'https://lh3.googleusercontent.com/aida/ALJJyrAy1tLCitzsZUgG4E66ncSKKFGVLthTxuNOiYZm6Ifhj2kSYCroudOW5m5txzPCX9vMrQ_2OALxjVc2YX7Sz7N6IVAZVwUVMUaZpacLShRNBw3D75i7ZGK7N7t9Gn7oDsFMhGFtihg4E6iOjFWlBuhxTTsuXsd8tzupOhz-OXk_tv1JD_iXDxQNiAmu_eaC1hmDKSHOdOpVcFaUn0bKiuTq33WJa1NeAYw45Jrnky3HFX3zvHDCikfzOCEo',
+        cta: 'Next Chapter'
+      },
+      {
+        chapter: 'Chapter 3 of 4',
+        eyebrow: 'Collected Moments',
+        title: 'A Thousand Little Moments.',
+        body: 'From stargazing in October to botanical walks in May, each track holds a timestamp we lived.',
+        statLabel: 'Total Listening Time',
+        statValue: '1,420 minutes together',
+        art: 'https://lh3.googleusercontent.com/aida/ALJJyrB25_hXZ7UlBAHOJWxDiwhxqOzlNFf6biA3QHSRM0GNZtXZGz0IPAH6sEy5htRMrBj4QAXrTjfMHTNhG28laKmTEcmSeJ3D-FDJE6zr8puK-E2DslpPITINdMP6yZfLbXcolEjvrwwDcXw6_5kuRVPDlR5ndbetMOuP4Yb39J2zplayjEuTfdPnXjHUMrQ4dEi2_N7ukOvyf3goCcEG_koh6tJufk_7-4seBbEMFXt43WkBsWqJc1w8kHZXu88',
+        cta: 'Reveal Final Note'
+      },
+      {
+        chapter: 'Chapter 4 of 4',
+        eyebrow: 'Happy Birthday',
+        title: 'From Stardust to Bloom.',
+        body: 'Thank you for making ordinary days feel luminous. Press play whenever you want to hear how much you mean to me.',
+        statLabel: 'Final Gift',
+        statValue: 'From Stardust to Bloom Mix',
+        art: 'https://lh3.googleusercontent.com/aida/ALJJyrCMI89KkvDiGyvz8u4D_4CZp9dbws32ZO5hdn0yUp_RmvVuGnK3Obh5ZzhCfklPI00u-R3TkyeTSFT4MpmFWuXfcGxk6ocmnEtKmkxb1V1dJ-uO5Be7kcqt-vxkkzDpiPyYWIBlWZeqQJD06JpLy9G55jRYPH7iXph10ab-d0uPgwgDucKFrXTsdSetLPMFwquvZJyLGbrqV2-Msrvonewoh6mroSysMnN9gAESkhvoB_0vYsvh5DnLHEvS6fmc',
+        cta: 'Play Our Song'
+      }
+    ];
+    let currentSlide = 0;
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      const s = slides[currentSlide];
+      document.getElementById('slide-chapter').textContent = s.chapter;
+      document.getElementById('slide-eyebrow').textContent = s.eyebrow;
+      document.getElementById('slide-title').textContent = s.title;
+      document.getElementById('slide-body').textContent = s.body;
+      document.getElementById('slide-stat-label').textContent = s.statLabel;
+      document.getElementById('slide-stat-value').textContent = s.statValue;
+      document.getElementById('slide-art').src = s.art;
+      document.getElementById('slide-cta-label').textContent = s.cta;
+
+      for (let i = 0; i < 4; i++) {
+        const bar = document.getElementById('bar-' + i);
+        if (i <= currentSlide) {
+          bar.classList.remove('bg-on-surface/35');
+          bar.classList.add('bg-on-surface');
+        } else {
+          bar.classList.remove('bg-on-surface');
+          bar.classList.add('bg-on-surface/35');
+        }
+      }
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+  </script>
+
+
+</body></html>
