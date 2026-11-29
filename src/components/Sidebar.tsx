@@ -28,7 +28,7 @@ export function Sidebar({
         >
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-primary shrink-0">
             <img
-              src="/images/profile.webp"
+              src={`${import.meta.env.BASE_URL}images/profile.webp`}
               alt="Foto profil"
               className="w-full h-full object-cover"
             />

@@ -70,7 +70,7 @@ export function TopBar({
         <div className="flex items-center gap-2 rounded-full bg-sidebar p-1 pr-4 shrink-0">
           <span className="inline-flex items-center justify-center w-7 h-7 rounded-full overflow-hidden bg-primary shrink-0">
             <img
-              src="/images/profile.webp"
+              src={`${import.meta.env.BASE_URL}images/profile.webp`}
               alt="Foto profil"
               className="w-full h-full object-cover"
             />

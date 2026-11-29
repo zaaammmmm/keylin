@@ -33,7 +33,7 @@ export function HomeView({
       <header className="md:hidden sticky top-0 z-20 bg-surface px-4 pt-6 pb-4 flex items-center justify-between border-b border-outline-variant">
         <div className="flex items-center gap-2">
           <img
-            src="/images/profile.webp"
+            src={`${import.meta.env.BASE_URL}images/profile.webp`}
             alt="Profile"
             className="w-9 h-9 rounded-full object-cover shrink-0"
           />

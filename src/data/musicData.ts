@@ -47,19 +47,21 @@ export interface WrappedSlide {
   cta: string;
 }
 
+export const BASE_URL = import.meta.env.BASE_URL;
+
 export const ART_URLS = {
-  stardust: '/images/right before i call my therapist.webp',
-  universe: '/images/were happily ever after.webp',
-  remind: '/images/therapy session.webp',
-  moments: '/images/cloudly evenings.webp',
-  feel: '/images/Gyaruuu.webp',
-  wrapped: '/images/birthday-wrapped.webp',
+  stardust: `${BASE_URL}images/right before i call my therapist.webp`,
+  universe: `${BASE_URL}images/were happily ever after.webp`,
+  remind: `${BASE_URL}images/therapy session.webp`,
+  moments: `${BASE_URL}images/cloudly evenings.webp`,
+  feel: `${BASE_URL}images/Gyaruuu.webp`,
+  wrapped: `${BASE_URL}images/birthday-wrapped.webp`,
 };
 
 export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   {
     id: 'our-little-universe',
-    audioSrc: '/audio/were happily ever after.m4a',
+    audioSrc: `${BASE_URL}audio/were happily ever after.m4a`,
     index: 0,
     title: 'we are happily ever after',
     subtitle: 'Colour • MNEK, Hailee Steinfeld',
@@ -83,7 +85,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'songs-that-remind-me',
-    audioSrc: '/audio/therapy session.m4a',
+    audioSrc: `${BASE_URL}audio/therapy session.m4a`,
     index: 1,
     title: 'therapy session',
     shortTitleMobile: 'therapy session',
@@ -108,7 +110,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'thousand-little-moments',
-    audioSrc: '/audio/cloudly evenings.m4a',
+    audioSrc: `${BASE_URL}audio/cloudly evenings.m4a`,
     index: 2,
     title: 'cloudly evenings',
     shortTitleMobile: 'cloudly evenings',
@@ -133,7 +135,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'way-you-make-me-feel',
-    audioSrc: '/audio/Gyaruuu.m4a',
+    audioSrc: `${BASE_URL}audio/Gyaruuu.m4a`,
     index: 3,
     title: 'Gyaruuu',
     subtitle: 'Somewhere Over The Rainbow • Leanne & Naara',
@@ -157,7 +159,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'from-stardust-to-bloom',
-    audioSrc: '/audio/right before i call my therapist.m4a',
+    audioSrc: `${BASE_URL}audio/right before i call my therapist.m4a`,
     index: 4,
     title: 'right before i call my therapist',
     subtitle: 'Yours • Raiden, CHANYEOL, LEEHI, CHANGMO',
@@ -231,7 +233,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     body: 'back to masa-masa teada beban kehidupan. just fun & play! ingat waktu masih main osis-osisan, pramuka-pramukaan wkwkk. kinda miss that era huhu. timeflies!!!',
     statLabel: 'Where It All Began',
     statValue: 'The little girl with endless dreams',
-    art: '/images/wrapped/1.webp',
+    art: `${BASE_URL}images/wrapped/1.webp`,
     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
     cta: 'Next Chapter',
   },
@@ -242,7 +244,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     body: 'new friends, new atmosphere, new class (walau masih satu tembok beda ruang) but sokey. really nice that, even we r in different classes, we still spend a lot of time bareng.',
     statLabel: 'A Chapter to Remember',
     statValue: 'Growing through every little thing',
-    art: '/images/wrapped/2.webp',
+    art: `${BASE_URL}images/wrapped/2.webp`,
     fallbackGradient: 'from-teal-950 via-emerald-950 to-black',
     cta: 'Next Chapter',
   },
@@ -253,7 +255,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     body: 'ohiyaa, dari kemarin belum terucapkan dengan benar. SELAMAT BERGELAR YEE, happy akhirnya di JF ada yg sudah BERLEGAR wkwk. S.Pd! doakan nyusul secepatnya. ',
     statLabel: 'What Makes You Special',
     statValue: 'A heart that keeps growing',
-    art: '/images/wrapped/3.webp',
+    art: `${BASE_URL}images/wrapped/3.webp`,
     fallbackGradient: 'from-green-950 via-stone-900 to-black',
     cta: 'Next Chapter',
   },
@@ -264,7 +266,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
     body: 'happy for u on ur 21th yo, may the universe be kind to you. @ambtt.ee jaga bae-bae anak orang e! jangan dibikin nangis, cengeng KEYSIA EFELIN BUNGALAN ini.',
     statLabel: 'My Wish for You',
     statValue: 'May life be as beautiful as the heart you carry',
-    art: '/images/wrapped/4.webp',
+    art: `${BASE_URL}images/wrapped/4.webp`,
     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
     cta: 'Read Your Letter',
   },

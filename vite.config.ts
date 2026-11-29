@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages project-site URL: https://zaaammmmm.github.io/keylin/
+    base: '/keylin/',
     plugins: [
       react(),
       tailwindcss(),

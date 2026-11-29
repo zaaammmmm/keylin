@@ -1,0 +1,277 @@
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+new file mode 100644
+index 0000000..baefb35
+--- /dev/null
++++ b/.github/workflows/deploy.yml
+@@ -0,0 +1,51 @@
++name: Deploy to GitHub Pages
++
++on:
++  push:
++    branches:
++      - main
++  workflow_dispatch:
++
++permissions:
++  contents: read
++  pages: write
++  id-token: write
++
++concurrency:
++  group: github-pages
++  cancel-in-progress: true
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - name: Checkout repository
++        uses: actions/checkout@v4
++
++      - name: Setup Node.js
++        uses: actions/setup-node@v4
++        with:
++          node-version: 22
++          cache: npm
++
++      - name: Install dependencies
++        run: npm ci
++
++      - name: Build project
++        run: npm run build
++
++      - name: Upload Pages artifact
++        uses: actions/upload-pages-artifact@v3
++        with:
++          path: ./dist
++
++  deploy:
++    environment:
++      name: github-pages
++      url: ${{ steps.deployment.outputs.page_url }}
++    runs-on: ubuntu-latest
++    needs: build
++    steps:
++      - name: Deploy to GitHub Pages
++        id: deployment
++        uses: actions/deploy-pages@v4
+diff --git a/src/components/HomeView.tsx b/src/components/HomeView.tsx
+index e0a0205..9068044 100644
+--- a/src/components/HomeView.tsx
++++ b/src/components/HomeView.tsx
+@@ -33,7 +33,7 @@ export function HomeView({
+       <header className="md:hidden sticky top-0 z-20 bg-surface px-4 pt-6 pb-4 flex items-center justify-between border-b border-outline-variant">
+         <div className="flex items-center gap-2">
+           <img
+-            src="/images/profile.webp"
++            src={`${import.meta.env.BASE_URL}images/profile.webp`}
+             alt="Profile"
+             className="w-9 h-9 rounded-full object-cover shrink-0"
+           />
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index 81a36d8..624bdb2 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -28,7 +28,7 @@ export function Sidebar({
+         >
+           <span className="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-primary shrink-0">
+             <img
+-              src="/images/profile.webp"
++              src={`${import.meta.env.BASE_URL}images/profile.webp`}
+               alt="Foto profil"
+               className="w-full h-full object-cover"
+             />
+diff --git a/src/components/TopBar.tsx b/src/components/TopBar.tsx
+index b28766c..027047c 100644
+--- a/src/components/TopBar.tsx
++++ b/src/components/TopBar.tsx
+@@ -70,7 +70,7 @@ export function TopBar({
+         <div className="flex items-center gap-2 rounded-full bg-sidebar p-1 pr-4 shrink-0">
+           <span className="inline-flex items-center justify-center w-7 h-7 rounded-full overflow-hidden bg-primary shrink-0">
+             <img
+-              src="/images/profile.webp"
++              src={`${import.meta.env.BASE_URL}images/profile.webp`}
+               alt="Foto profil"
+               className="w-full h-full object-cover"
+             />
+diff --git a/src/data/galleryData.ts b/src/data/galleryData.ts
+index c709ef6..13af98e 100644
+--- a/src/data/galleryData.ts
++++ b/src/data/galleryData.ts
+@@ -12,30 +12,32 @@ export type GalleryMemory = {
+  * Place the matching image files in public/images/gallery/.
+  * Example: public/images/gallery/golden-hour.jpg
+  */
++const BASE_URL = import.meta.env.BASE_URL;
++
+ export const GALLERY_PLACEHOLDERS: GalleryMemory[] = [
+-  { id: '1', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/1.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+-  { id: '2', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/2.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+-  { id: '3', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/3.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+-  { id: '4', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/4.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+-  { id: '5', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/5.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+-  { id: '6', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/6.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+-  { id: '7', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/7.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+-  { id: '8', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/8.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+-  { id: '9', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/9.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+-  { id: '10', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/10.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+-  { id: '11', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/11.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+-  { id: '12', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/12.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+-  { id: '13', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/13.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+-  { id: '14', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/14.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+-  { id: '15', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/15.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+-  { id: '16', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/16.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+-  { id: '17', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/17.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+-  { id: '18', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/18.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+-  { id: '19', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/19.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+-  { id: '20', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/20.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+-  { id: '21', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/21.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+-  { id: '22', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/22.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+-  { id: '23', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/23.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+-  { id: '24', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/24.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+-  { id: '25', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/25.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
++  { id: '1', title: 'Golden Hour', caption: 'A moment worth keeping', image: `${BASE_URL}images/gallery/1.webp`, icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
++  { id: '2', title: 'Little Things', caption: 'The details that matter', image: `${BASE_URL}images/gallery/2.webp`, icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
++  { id: '3', title: 'Somewhere Together', caption: 'Our kind of adventure', image: `${BASE_URL}images/gallery/3.webp`, icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
++  { id: '4', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: `${BASE_URL}images/gallery/4.webp`, icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
++  { id: '5', title: 'That Smile', caption: 'An instant favorite', image: `${BASE_URL}images/gallery/5.webp`, icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
++  { id: '6', title: 'To Be Continued', caption: 'More memories ahead', image: `${BASE_URL}images/gallery/6.webp`, icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
++  { id: '7', title: 'Somewhere Together', caption: 'Our kind of adventure', image: `${BASE_URL}images/gallery/7.webp`, icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
++  { id: '8', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: `${BASE_URL}images/gallery/8.webp`, icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
++  { id: '9', title: 'That Smile', caption: 'An instant favorite', image: `${BASE_URL}images/gallery/9.webp`, icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
++  { id: '10', title: 'To Be Continued', caption: 'More memories ahead', image: `${BASE_URL}images/gallery/10.webp`, icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
++  { id: '11', title: 'Golden Hour', caption: 'A moment worth keeping', image: `${BASE_URL}images/gallery/11.webp`, icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
++  { id: '12', title: 'Little Things', caption: 'The details that matter', image: `${BASE_URL}images/gallery/12.webp`, icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
++  { id: '13', title: 'Somewhere Together', caption: 'Our kind of adventure', image: `${BASE_URL}images/gallery/13.webp`, icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
++  { id: '14', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: `${BASE_URL}images/gallery/14.webp`, icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
++  { id: '15', title: 'That Smile', caption: 'An instant favorite', image: `${BASE_URL}images/gallery/15.webp`, icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
++  { id: '16', title: 'To Be Continued', caption: 'More memories ahead', image: `${BASE_URL}images/gallery/16.webp`, icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
++  { id: '17', title: 'Golden Hour', caption: 'A moment worth keeping', image: `${BASE_URL}images/gallery/17.webp`, icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
++  { id: '18', title: 'Little Things', caption: 'The details that matter', image: `${BASE_URL}images/gallery/18.webp`, icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
++  { id: '19', title: 'Somewhere Together', caption: 'Our kind of adventure', image: `${BASE_URL}images/gallery/19.webp`, icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
++  { id: '20', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: `${BASE_URL}images/gallery/20.webp`, icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
++  { id: '21', title: 'That Smile', caption: 'An instant favorite', image: `${BASE_URL}images/gallery/21.webp`, icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
++  { id: '22', title: 'To Be Continued', caption: 'More memories ahead', image: `${BASE_URL}images/gallery/22.webp`, icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
++  { id: '23', title: 'Golden Hour', caption: 'A moment worth keeping', image: `${BASE_URL}images/gallery/23.webp`, icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
++  { id: '24', title: 'Little Things', caption: 'The details that matter', image: `${BASE_URL}images/gallery/24.webp`, icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
++  { id: '25', title: 'Somewhere Together', caption: 'Our kind of adventure', image: `${BASE_URL}images/gallery/25.webp`, icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+ ];
+diff --git a/src/data/musicData.ts b/src/data/musicData.ts
+index 7869255..d328878 100644
+--- a/src/data/musicData.ts
++++ b/src/data/musicData.ts
+@@ -47,19 +47,21 @@ export interface WrappedSlide {
+   cta: string;
+ }
+ 
+-export const ART_URLS = {
+-  stardust: '/images/right before i call my therapist.webp',
+-  universe: '/images/were happily ever after.webp',
+-  remind: '/images/therapy session.webp',
+-  moments: '/images/cloudly evenings.webp',
+-  feel: '/images/Gyaruuu.webp',
+-  wrapped: '/images/birthday-wrapped.webp',
++export const BASE_URL = import.meta.env.BASE_URL;
++
++const ART_URLS = {
++  stardust: `${BASE_URL}images/right before i call my therapist.webp`,
++  universe: `${BASE_URL}images/were happily ever after.webp`,
++  remind: `${BASE_URL}images/therapy session.webp`,
++  moments: `${BASE_URL}images/cloudly evenings.webp`,
++  feel: `${BASE_URL}images/Gyaruuu.webp`,
++  wrapped: `${BASE_URL}images/birthday-wrapped.webp`,
+ };
+ 
+ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
+   {
+     id: 'our-little-universe',
+-    audioSrc: '/audio/were happily ever after.m4a',
++    audioSrc: `${BASE_URL}audio/were happily ever after.m4a`,
+     index: 0,
+     title: 'we are happily ever after',
+     subtitle: 'Colour • MNEK, Hailee Steinfeld',
+@@ -83,7 +85,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
+   },
+   {
+     id: 'songs-that-remind-me',
+-    audioSrc: '/audio/therapy session.m4a',
++    audioSrc: `${BASE_URL}audio/therapy session.m4a`,
+     index: 1,
+     title: 'therapy session',
+     shortTitleMobile: 'therapy session',
+@@ -108,7 +110,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
+   },
+   {
+     id: 'thousand-little-moments',
+-    audioSrc: '/audio/cloudly evenings.m4a',
++    audioSrc: `${BASE_URL}audio/cloudly evenings.m4a`,
+     index: 2,
+     title: 'cloudly evenings',
+     shortTitleMobile: 'cloudly evenings',
+@@ -133,7 +135,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
+   },
+   {
+     id: 'way-you-make-me-feel',
+-    audioSrc: '/audio/Gyaruuu.m4a',
++    audioSrc: `${BASE_URL}audio/Gyaruuu.m4a`,
+     index: 3,
+     title: 'Gyaruuu',
+     subtitle: 'Somewhere Over The Rainbow • Leanne & Naara',
+@@ -157,7 +159,7 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
+   },
+   {
+     id: 'from-stardust-to-bloom',
+-    audioSrc: '/audio/right before i call my therapist.m4a',
++    audioSrc: `${BASE_URL}audio/right before i call my therapist.m4a`,
+     index: 4,
+     title: 'right before i call my therapist',
+     subtitle: 'Yours • Raiden, CHANYEOL, LEEHI, CHANGMO',
+@@ -231,7 +233,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
+     body: 'back to masa-masa teada beban kehidupan. just fun & play! ingat waktu masih main osis-osisan, pramuka-pramukaan wkwkk. kinda miss that era huhu. timeflies!!!',
+     statLabel: 'Where It All Began',
+     statValue: 'The little girl with endless dreams',
+-    art: '/images/wrapped/1.webp',
++    art: `${BASE_URL}images/wrapped/1.webp`,
+     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
+     cta: 'Next Chapter',
+   },
+@@ -242,7 +244,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
+     body: 'new friends, new atmosphere, new class (walau masih satu tembok beda ruang) but sokey. really nice that, even we r in different classes, we still spend a lot of time bareng.',
+     statLabel: 'A Chapter to Remember',
+     statValue: 'Growing through every little thing',
+-    art: '/images/wrapped/2.webp',
++    art: `${BASE_URL}images/wrapped/2.webp`,
+     fallbackGradient: 'from-teal-950 via-emerald-950 to-black',
+     cta: 'Next Chapter',
+   },
+@@ -253,7 +255,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
+     body: 'ohiyaa, dari kemarin belum terucapkan dengan benar. SELAMAT BERGELAR YEE, happy akhirnya di JF ada yg sudah BERLEGAR wkwk. S.Pd! doakan nyusul secepatnya. ',
+     statLabel: 'What Makes You Special',
+     statValue: 'A heart that keeps growing',
+-    art: '/images/wrapped/3.webp',
++    art: `${BASE_URL}images/wrapped/3.webp`,
+     fallbackGradient: 'from-green-950 via-stone-900 to-black',
+     cta: 'Next Chapter',
+   },
+@@ -264,7 +266,7 @@ export const WRAPPED_SLIDES: WrappedSlide[] = [
+     body: 'happy for u on ur 21th yo, may the universe be kind to you. @ambtt.ee jaga bae-bae anak orang e! jangan dibikin nangis, cengeng KEYSIA EFELIN BUNGALAN ini.',
+     statLabel: 'My Wish for You',
+     statValue: 'May life be as beautiful as the heart you carry',
+-    art: '/images/wrapped/4.webp',
++    art: `${BASE_URL}images/wrapped/4.webp`,
+     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
+     cta: 'Read Your Letter',
+   },
+diff --git a/vite.config.ts b/vite.config.ts
+index 8f86cd0..b08ecef 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
+ 
+ export default defineConfig(() => {
+   return {
++    // GitHub Pages project-site URL: https://zaaammmmm.github.io/keylin/
++    base: '/keylin/',
+     plugins: [
+       react(),
+       tailwindcss(),
