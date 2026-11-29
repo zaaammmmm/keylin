@@ -32,15 +32,17 @@ export function HomeView({
       {/* Mobile Header (shown below md) */}
       <header className="md:hidden sticky top-0 z-20 bg-surface px-4 pt-6 pb-4 flex items-center justify-between border-b border-outline-variant">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0">
-            L
-          </span>
+          <img
+            src="/images/profile.webp"
+            alt="Profile"
+            className="w-9 h-9 rounded-full object-cover shrink-0"
+          />
           <div>
-            <p className="font-label text-label-sm text-primary uppercase">
+            {/* <p className="font-label text-label-sm text-primary uppercase">
               Birthday Edition
-            </p>
-            <h1 className="font-title text-title-lg text-on-surface">
-              Good evening
+            </p> */}
+            <h1 className="font-title text-title-md text-on-surface">
+              kyslhyn
             </h1>
           </div>
         </div>
@@ -94,44 +96,6 @@ export function HomeView({
           </div>
         </section>
 
-        {/* Birthday Wrapped Editorial Banner */}
-        <section aria-labelledby="mobile-wrapped-title">
-          <article className="rounded-md bg-secondary p-4 text-on-secondary flex items-center justify-between gap-4">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="font-label text-label-sm text-primary uppercase">
-                Birthday Wrapped
-              </span>
-              <h2
-                id="mobile-wrapped-title"
-                className="font-title text-title-lg text-on-secondary"
-              >
-                Your Year in Bloom
-              </h2>
-              <p className="font-body text-body-sm text-on-secondary opacity-85 text-pretty">
-                Tap to open your 4-chapter birthday story.
-              </p>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={onOpenWrapped}
-                  className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-4 py-2 min-h-[40px] hover:scale-105 transition-transform duration-150"
-                >
-                  <span className="font-label text-label-md">Open Story</span>
-                  <span className="material-symbols-outlined text-title-md">
-                    arrow_forward
-                  </span>
-                </button>
-              </div>
-            </div>
-            <ArtworkImage
-              src={ART_URLS.wrapped}
-              alt="Birthday Wrapped cover"
-              fallbackGradient="from-emerald-900 to-green-950"
-              className="w-20 h-28 rounded object-cover shrink-0 shadow-md"
-            />
-          </article>
-        </section>
-
         {/* Made for You: Two-Column Gallery Cards */}
         <section aria-labelledby="mobile-playlists-title">
           <div className="flex items-baseline justify-between mb-2">
@@ -148,8 +112,8 @@ export function HomeView({
 
           <div className="grid grid-cols-2 gap-4">
             {GALLERY_PLACEHOLDERS.slice(0, 5).map((photo) => (
-              <div key={photo.id} className="overflow-hidden rounded bg-surface-container">
-                <div className="relative aspect-square w-full rounded mb-2 overflow-hidden">
+              <div key={photo.id} className="group min-w-0 overflow-hidden">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <ArtworkImage
                     src={photo.image}
                     alt={photo.title}
@@ -158,14 +122,95 @@ export function HomeView({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="px-1 pb-2">
+                {/* <div className="pt-2">
                   <h3 className="font-title text-title-md text-on-surface truncate w-full">{photo.title}</h3>
                   <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">{photo.caption}</p>
-                </div>
+                </div> */}
               </div>
             ))}
           </div>
         </section>
+        {/* Featured Notes & Birthday Wrapped (mobile) */}
+        <section className="flex flex-col gap-4" aria-labelledby="mobile-notes-heading">
+          <div className="flex items-center justify-between gap-2">
+            <h2
+              id="mobile-notes-heading"
+              className="font-title text-title-lg text-on-surface"
+            >
+              Featured Notes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            {[
+              { id: 'birthday-letter', eyebrow: 'A LITTLE NOTE FOR YOU', title: 'Happy Birthday!', meta: 'A letter from the heart', description: 'A few words to make your day a little brighter.', icon: 'mail' },
+              { id: 'birthday-wish', eyebrow: 'A WISH FOR YOU', title: 'For the Year Ahead', meta: 'A new chapter begins', description: 'Little wishes for all the beautiful things ahead.', icon: 'auto_awesome' },
+            ].map((note, index) => (
+              <button
+                key={note.id}
+                type="button"
+                onClick={() => onOpenNote(index)}
+                aria-label={`Open note: ${note.title}`}
+                className="text-left rounded-md bg-surface-container p-4 flex flex-col justify-between gap-3 active:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <div className="flex items-start gap-3 min-w-0 w-full">
+                  <span className="w-14 h-14 rounded bg-gradient-to-br from-emerald-900 via-green-950 to-neutral-900 text-primary shrink-0 flex items-center justify-center shadow-inner">
+                    <span className="material-symbols-outlined text-2xl material-fill">{note.icon}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <span className="font-label text-label-sm text-primary uppercase block">{note.eyebrow}</span>
+                    <h3 className="font-title text-title-md text-on-surface">{note.title}</h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">{note.meta}</p>
+                  </div>
+                </div>
+                <p className="font-body text-body-sm text-on-surface-variant text-pretty">{note.description}</p>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="mobile-birthday-wrapped-heading">
+          <div className="flex items-center justify-between mb-3">
+            <h2
+              id="mobile-birthday-wrapped-heading"
+              className="font-title text-title-lg text-on-surface"
+            >
+              Birthday Wrapped
+            </h2>
+          </div>
+          <article className="rounded-md bg-secondary p-4 text-on-secondary flex flex-col gap-4 relative overflow-hidden">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="font-title text-title-lg text-on-secondary">
+                  Your Journey in Bloom
+                </h3>
+                <p className="font-body text-body-sm text-on-secondary opacity-90 mt-2 text-pretty">
+                  365 days of life, 4 journey, and one final birthday note waiting at the end.
+                </p>
+              </div>
+              <ArtworkImage
+                src={ART_URLS.wrapped}
+                alt="Birthday Wrapped cover"
+                fallbackGradient="from-emerald-900 to-green-950"
+                className="w-20 h-24 rounded object-cover shrink-0 shadow-lg"
+              />
+            </div>
+            <footer className="flex items-center justify-between gap-3 flex-wrap">
+              <button
+                type="button"
+                onClick={onOpenWrapped}
+                className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2 min-h-[40px] whitespace-nowrap transition-transform duration-150 ease-out active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+              >
+                <span className="font-label text-label-md">Start Story</span>
+                <span className="material-symbols-outlined text-title-md">arrow_forward</span>
+              </button>
+              <span className="font-label text-label-sm text-on-secondary opacity-80 tabular-nums whitespace-nowrap">
+                4 chapters
+              </span>
+            </footer>
+          </article>
+        </section>
+
       </div>
 
       {/* Desktop Content */}
@@ -181,7 +226,7 @@ export function HomeView({
                 id="greeting-heading"
                 className="font-headline text-headline-lg text-on-surface"
               >
-                Good evening, Starlight
+                Good evening, Kyslhyn
               </h1>
             </div>
             <span className="font-body text-body-sm text-on-surface-variant">
@@ -273,9 +318,9 @@ export function HomeView({
             {GALLERY_PLACEHOLDERS.slice(0, 5).map((photo) => (
               <div
                 key={photo.id}
-                className="group flex flex-col h-full text-left rounded bg-surface-container p-4 transition-colors duration-200 ease-out hover:bg-surface-container-high"
+                className="group flex flex-col h-full min-w-0 text-left overflow-hidden"
               >
-                <div className="relative aspect-square w-full rounded mb-4 overflow-hidden">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <ArtworkImage
                     src={photo.image}
                     alt={photo.title}
@@ -284,10 +329,10 @@ export function HomeView({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="flex flex-col gap-1 w-full">
+                {/* <div className="flex flex-col gap-1 w-full">
                   <h3 className="font-title text-title-md truncate text-on-surface group-hover:text-primary transition-colors">{photo.title}</h3>
                   <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">{photo.caption}</p>
-                </div>
+                </div> */}
               </div>
             ))}
           </div>

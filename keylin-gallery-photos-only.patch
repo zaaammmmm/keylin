@@ -1,0 +1,35 @@
+diff --git a/src/components/LibraryView.tsx b/src/components/LibraryView.tsx
+index abe550a..4661221 100644
+--- a/src/components/LibraryView.tsx
++++ b/src/components/LibraryView.tsx
+@@ -215,7 +215,7 @@ export function LibraryView({
+ 
+           <div className="grid grid-cols-2 gap-3">
+             {GALLERY_PLACEHOLDERS.map((photo) => (
+-              <div key={photo.id} className="group overflow-hidden rounded-xl border border-white/5 bg-surface-container">
++              <div key={photo.id} className="group overflow-hidden">
+                 <div className="relative aspect-[4/5] overflow-hidden">
+                   <ArtworkImage
+                     src={photo.image}
+@@ -224,7 +224,6 @@ export function LibraryView({
+                     iconName={photo.icon}
+                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                   />
+-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
+                 </div>
+                 {/* <div className="p-3">
+                   <p className="font-title text-title-md text-on-surface truncate">{photo.title}</p>
+@@ -499,10 +498,10 @@ export function LibraryView({
+         key={photo.id}
+         type="button"
+         onClick={() => onSelectPhoto?.(photo.id)}
+-        className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
++        className="group flex flex-col h-full text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+       >
+-        {/* Placeholder / Thumbnail Image */}
+-        <div className="relative aspect-square w-full rounded-lg mb-4 overflow-hidden">
++        {/* Photo */}
++        <div className="relative aspect-square w-full overflow-hidden">
+           <ArtworkImage
+             src={photo.image}
+             alt={photo.title}

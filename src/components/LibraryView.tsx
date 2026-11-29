@@ -207,16 +207,16 @@ export function LibraryView({
         <section aria-labelledby="m-gallery-heading">
           <div className="flex items-end justify-between mb-3">
             <div>
-              <p className="font-label text-label-sm uppercase tracking-[0.18em] text-primary mb-1">Captured in little moments</p>
+              {/* <p className="font-label text-label-sm uppercase tracking-[0.18em] text-primary mb-1">Captured in little moments</p> */}
               <h2 id="m-gallery-heading" className="font-title text-title-lg text-on-surface">Gallery Collection</h2>
             </div>
-            <span className="font-label text-label-sm text-on-surface-variant">06 memories</span>
+            <span className="font-label text-label-sm text-on-surface-variant">15 memories</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             {GALLERY_PLACEHOLDERS.map((photo) => (
-              <div key={photo.id} className="group overflow-hidden rounded-xl border border-white/5 bg-surface-container">
-                <div className="relative aspect-[4/5] overflow-hidden">
+              <div key={photo.id} className="group overflow-hidden">
+                <div className="relative aspect-square overflow-hidden">
                   <ArtworkImage
                     src={photo.image}
                     alt={photo.title}
@@ -224,7 +224,6 @@ export function LibraryView({
                     iconName={photo.icon}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
                 </div>
                 {/* <div className="p-3">
                   <p className="font-title text-title-md text-on-surface truncate">{photo.title}</p>
@@ -489,7 +488,7 @@ export function LibraryView({
       Gallery Collection
     </h2>
     <span className="font-label text-label-md text-on-surface-variant tabular-nums">
-      {GALLERY_PLACEHOLDERS.length} {GALLERY_PLACEHOLDERS.length === 1 ? 'memory' : 'memories'}
+      15 memories
     </span>
   </div>
 
@@ -499,10 +498,10 @@ export function LibraryView({
         key={photo.id}
         type="button"
         onClick={() => onSelectPhoto?.(photo.id)}
-        className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="group flex flex-col h-full text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        {/* Placeholder / Thumbnail Image */}
-        <div className="relative aspect-square w-full rounded-lg mb-4 overflow-hidden">
+        {/* Photo */}
+        <div className="relative aspect-square w-full overflow-hidden">
           <ArtworkImage
             src={photo.image}
             alt={photo.title}

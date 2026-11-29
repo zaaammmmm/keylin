@@ -1,0 +1,11 @@
+--- a/src/components/LibraryView.tsx
++++ b/src/components/LibraryView.tsx
+@@ -216,7 +216,7 @@
+           <div className="grid grid-cols-2 gap-3">
+             {GALLERY_PLACEHOLDERS.map((photo) => (
+               <div key={photo.id} className="group overflow-hidden rounded-xl border border-white/5 bg-surface-container">
+-                <div className="relative aspect-[4/5] overflow-hidden">
++                <div className="relative aspect-square overflow-hidden">
+                   <ArtworkImage
+                     src={photo.image}
+                     alt={photo.title}
