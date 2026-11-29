@@ -26,17 +26,16 @@ export function Sidebar({
           onClick={() => onNavigate('home')}
           className="flex items-center gap-2 px-2 pt-1 text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0">
-            <span className="material-symbols-outlined text-title-lg material-fill">
-              graphic_eq
-            </span>
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-primary shrink-0">
+            <img
+              src="/images/profile.webp"
+              alt="Foto profil"
+              className="w-full h-full object-cover"
+            />
           </span>
           <div className="min-w-0">
-            <p className="font-label text-label-lg text-on-sidebar tracking-tight leading-tight whitespace-nowrap">
-              FROM STARDUST
-            </p>
-            <p className="font-label text-label-sm text-primary uppercase whitespace-nowrap">
-              TO BLOOM
+            <p className="font-label text-label-md text-on-sidebar tracking-tight leading-tight whitespace-nowrap">
+              Keaeyyiii
             </p>
           </div>
         </button>

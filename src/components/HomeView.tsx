@@ -149,8 +149,14 @@ export function HomeView({
           <div className="grid grid-cols-2 gap-4">
             {GALLERY_PLACEHOLDERS.slice(0, 5).map((photo) => (
               <div key={photo.id} className="overflow-hidden rounded bg-surface-container">
-                <div className={`relative aspect-square w-full rounded bg-gradient-to-br ${photo.gradient} mb-2 overflow-hidden flex items-center justify-center`}>
-                  <span className="material-symbols-outlined text-4xl text-white/75">{photo.icon}</span>
+                <div className="relative aspect-square w-full rounded mb-2 overflow-hidden">
+                  <ArtworkImage
+                    src={photo.image}
+                    alt={photo.title}
+                    fallbackGradient={photo.gradient}
+                    iconName={photo.icon}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="px-1 pb-2">
                   <h3 className="font-title text-title-md text-on-surface truncate w-full">{photo.title}</h3>
@@ -269,9 +275,14 @@ export function HomeView({
                 key={photo.id}
                 className="group flex flex-col h-full text-left rounded bg-surface-container p-4 transition-colors duration-200 ease-out hover:bg-surface-container-high"
               >
-                <div className={`relative aspect-square w-full rounded bg-gradient-to-br ${photo.gradient} mb-4 overflow-hidden flex items-center justify-center`}>
-                  <span className="material-symbols-outlined text-5xl text-white/80">{photo.icon}</span>
-                  <span className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/25 px-2 py-1 font-label text-[9px] uppercase tracking-widest text-white/80">Photo soon</span>
+                <div className="relative aspect-square w-full rounded mb-4 overflow-hidden">
+                  <ArtworkImage
+                    src={photo.image}
+                    alt={photo.title}
+                    fallbackGradient={photo.gradient}
+                    iconName={photo.icon}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="flex flex-col gap-1 w-full">
                   <h3 className="font-title text-title-md truncate text-on-surface group-hover:text-primary transition-colors">{photo.title}</h3>

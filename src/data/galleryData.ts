@@ -1,20 +1,41 @@
-export type GalleryPlaceholder = {
+export type GalleryMemory = {
   id: string;
   title: string;
   caption: string;
-  icon: string;
+  image: string;
   gradient: string;
+  icon: string;
 };
 
-export const GALLERY_PLACEHOLDERS: GalleryPlaceholder[] = [
-  { id: 'golden-hour', title: 'Golden Hour', caption: 'A moment worth keeping', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
-  { id: 'little-things', title: 'Little Things', caption: 'The details that matter', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
-  { id: 'somewhere', title: 'Somewhere Together', caption: 'Our kind of adventure', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
-  { id: 'soft-days', title: 'Soft Days', caption: 'Slow moments, warm hearts', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
-  { id: 'favorite-smile', title: 'That Smile', caption: 'An instant favorite', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
-  { id: 'forever', title: 'To Be Continued', caption: 'More memories ahead', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
-  { id: 'aa', title: 'Somewhere Together', caption: 'Our kind of adventure', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
-  { id: 'bb', title: 'Soft Days', caption: 'Slow moments, warm hearts', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
-  { id: 'cc', title: 'That Smile', caption: 'An instant favorite', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
-  { id: 'dd', title: 'To Be Continued', caption: 'More memories ahead', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+/**
+ * Local gallery artwork paths.
+ * Place the matching image files in public/images/gallery/.
+ * Example: public/images/gallery/golden-hour.jpg
+ */
+export const GALLERY_PLACEHOLDERS: GalleryMemory[] = [
+  { id: '1', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/1.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+  { id: '2', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/2.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+  { id: '3', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/3.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: '4', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/4.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: '5', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/5.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: '6', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/6.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+  { id: '7', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/7.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: '8', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/8.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: '9', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/9.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: '10', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/10.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+  { id: '11', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/11.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+  { id: '12', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/12.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+  { id: '13', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/13.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: '14', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/14.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: '15', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/15.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: '16', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/16.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+  { id: '17', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/17.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+  { id: '18', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/18.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+  { id: '19', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/19.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
+  { id: '20', title: 'Soft Days', caption: 'Slow moments, warm hearts', image: '/images/gallery/20.webp', icon: 'cloud', gradient: 'from-violet-200/60 via-fuchsia-800/60 to-slate-950' },
+  { id: '21', title: 'That Smile', caption: 'An instant favorite', image: '/images/gallery/21.webp', icon: 'favorite', gradient: 'from-rose-200/70 via-pink-700/60 to-red-950' },
+  { id: '22', title: 'To Be Continued', caption: 'More memories ahead', image: '/images/gallery/22.webp', icon: 'auto_awesome', gradient: 'from-lime-200/60 via-green-700/70 to-emerald-950' },
+  { id: '23', title: 'Golden Hour', caption: 'A moment worth keeping', image: '/images/gallery/23.webp', icon: 'wb_twilight', gradient: 'from-amber-200/70 via-orange-500/50 to-rose-900' },
+  { id: '24', title: 'Little Things', caption: 'The details that matter', image: '/images/gallery/24.webp', icon: 'local_florist', gradient: 'from-emerald-200/60 via-teal-700/70 to-slate-950' },
+  { id: '25', title: 'Somewhere Together', caption: 'Our kind of adventure', image: '/images/gallery/25.webp', icon: 'photo_camera', gradient: 'from-sky-200/60 via-blue-700/70 to-indigo-950' },
 ];

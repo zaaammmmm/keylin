@@ -216,10 +216,15 @@ export function LibraryView({
           <div className="grid grid-cols-2 gap-3">
             {GALLERY_PLACEHOLDERS.map((photo) => (
               <div key={photo.id} className="group overflow-hidden rounded-xl border border-white/5 bg-surface-container">
-                <div className={`relative aspect-[4/5] overflow-hidden bg-gradient-to-br ${photo.gradient}`}>
-                  <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 25% 20%, rgba(255,255,255,.5), transparent 35%), linear-gradient(145deg, transparent 35%, rgba(0,0,0,.5))' }} />
-                  <span className="material-symbols-outlined absolute inset-0 flex items-center justify-center text-4xl text-white/65">{photo.icon}</span>
-                  <span className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/25 px-2 py-1 font-label text-[9px] uppercase tracking-widest text-white/80">Photo soon</span>
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <ArtworkImage
+                    src={photo.image}
+                    alt={photo.title}
+                    fallbackGradient={photo.gradient}
+                    iconName={photo.icon}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
                 </div>
                 <div className="p-3">
                   <p className="font-title text-title-md text-on-surface truncate">{photo.title}</p>
@@ -497,10 +502,14 @@ export function LibraryView({
         className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {/* Placeholder / Thumbnail Image */}
-        <div className={`relative aspect-square w-full rounded-lg mb-4 overflow-hidden bg-gradient-to-br ${photo.gradient} flex items-center justify-center`}>
-          <span className="material-symbols-outlined text-4xl text-white/80 select-none">
-            {photo.icon}
-          </span>
+        <div className="relative aspect-square w-full rounded-lg mb-4 overflow-hidden">
+          <ArtworkImage
+            src={photo.image}
+            alt={photo.title}
+            fallbackGradient={photo.gradient}
+            iconName={photo.icon}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         </div>
 
         <h3 className="font-title text-title-md truncate w-full text-on-surface group-hover:text-primary transition-colors">

@@ -84,41 +84,6 @@ export function SearchView({
 
       {/* Mobile Content */}
       <div className="md:hidden px-4 pt-4 flex flex-col gap-6 pb-36">
-        {/* Search Suggestions */}
-        <section aria-label="Search suggestions">
-          <div className="flex flex-wrap gap-2">
-            {mobileSuggestions.map((s) => (
-              <button
-                key={s.label}
-                type="button"
-                onClick={() =>
-                  onSearchChange(
-                    searchQuery.toLowerCase() === s.query.toLowerCase()
-                      ? ''
-                      : s.query
-                  )
-                }
-                className={`rounded-full px-4 py-1.5 font-label text-label-md min-h-[36px] transition-colors duration-150 ${
-                  s.accent
-                    ? 'bg-secondary text-on-secondary'
-                    : 'bg-surface-container-high text-on-surface'
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
-            {q && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                className="rounded-full px-4 py-1.5 font-label text-label-md text-primary bg-surface-container"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        </section>
-
         {/* Playlist & Album Results */}
         <section aria-labelledby="m-results-heading">
           <div className="flex items-center justify-between mb-2">
@@ -218,48 +183,6 @@ export function SearchView({
 
       {/* Desktop Content */}
       <div className="hidden md:flex px-6 pt-6 pb-12 flex-col gap-8 max-w-6xl">
-        {/* Search Suggestions */}
-        <section aria-labelledby="suggestions-heading">
-          <div className="flex items-center justify-between mb-2">
-            <h1
-              id="suggestions-heading"
-              className="font-title text-title-lg text-on-surface"
-            >
-              Search Suggestions
-            </h1>
-            <button
-              type="button"
-              onClick={() => onSearchChange('')}
-              className="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150 cursor-pointer"
-            >
-              Clear filter
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {SEARCH_SUGGESTIONS.map((s) => {
-              const isSelected = q === s.query.toLowerCase();
-              return (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() =>
-                    onSearchChange(isSelected ? '' : s.query)
-                  }
-                  className={`rounded-full px-4 py-1 font-label text-label-md transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    isSelected
-                      ? 'bg-primary text-on-primary'
-                      : s.accent
-                      ? 'bg-secondary hover:bg-primary hover:text-on-primary text-on-secondary'
-                      : 'bg-surface-container-high hover:bg-outline text-on-surface'
-                  }`}
-                >
-                  {s.label}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
         {/* Playlist & Album Search Results */}
         <section aria-labelledby="results-heading">
           <div className="flex items-center justify-between gap-2 mb-4">
@@ -276,7 +199,7 @@ export function SearchView({
           </div>
 
           {filteredPlaylists.length === 0 ? (
-            <div className="rounded-md bg-surface-container p-8 text-center flex flex-col items-center gap-4 border border-outline-variant">
+            <div clasName="rounded-md bg-surface-container p-8 text-center flex flex-col items-center gap-4 border border-outline-variant">
               <span className="material-symbols-outlined text-4xl text-on-surface-variant">
                 search_off
               </span>

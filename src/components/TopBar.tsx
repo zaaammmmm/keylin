@@ -91,11 +91,15 @@ export function TopBar({
         </button>
 
         <div className="flex items-center gap-2 rounded-full bg-sidebar p-1 pr-4 shrink-0">
-          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md">
-            K
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full overflow-hidden bg-primary shrink-0">
+            <img
+              src="/images/profile.webp"
+              alt="Foto profil"
+              className="w-full h-full object-cover"
+            />
           </span>
           <span className="font-label text-label-md text-on-surface whitespace-nowrap">
-            keaeyyiii
+            kyslhyn
           </span>
         </div>
       </div>
