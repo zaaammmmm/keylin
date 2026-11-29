@@ -63,7 +63,7 @@ export function HomeView({
       </header>
 
       {/* Mobile Content */}
-      <div className="md:hidden px-4 pt-4 flex flex-col gap-6 pb-36">
+      <div className="md:hidden px-4 pt-4 flex flex-col gap-6 pb-4">
         {/* Quick-Access 2-Column Compact Tiles */}
         <section aria-label="Recently played">
           <div className="grid grid-cols-2 gap-2">

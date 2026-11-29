@@ -170,7 +170,7 @@ export function MobileBirthdayNotesPanel() {
   return (
     <section
       aria-label="Birthday wishes"
-      className="md:hidden mx-4 mb-36 mt-2 rounded-2xl border border-[#315b3d] bg-gradient-to-br from-[#173b28] via-[#10251b] to-[#111713] p-5"
+      className="md:hidden mx-4 mb-36 mt-0 rounded-2xl border border-[#315b3d] bg-gradient-to-br from-[#173b28] via-[#10251b] to-[#111713] p-5"
     >
       <BirthdayNoteContent />
     </section>
