@@ -270,25 +270,19 @@ export function PlayerBar({
                 {track.title}
               </p>
               <p className="font-body text-body-sm text-on-surface-variant truncate">
-                {track.index === 4 ? 'Recorded for your birthday' : track.subtitle}
+                {track.index === 4 ? 'Yours • Raiden, CHANYEOL, LEEHI, CHANGMO' : track.subtitle}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
-              aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
-              onClick={onToggleFavorite}
-              className={`w-11 h-11 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full ${
-                isFavorite ? 'text-primary' : 'text-on-surface-variant'
-              }`}
+              aria-label="Previous track"
+              onClick={onPrev}
+              className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span
-                className={`material-symbols-outlined text-title-lg ${
-                  isFavorite ? 'material-fill' : 'material-outline'
-                }`}
-              >
-                favorite
+              <span className="material-symbols-outlined text-headline-sm">
+                skip_previous
               </span>
             </button>
             <button
@@ -299,6 +293,16 @@ export function PlayerBar({
             >
               <span className="material-symbols-outlined text-title-lg material-fill">
                 {isPlaying ? 'pause' : 'play_arrow'}
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label="Next track"
+              onClick={onNext}
+              className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span className="material-symbols-outlined text-headline-sm">
+                skip_next
               </span>
             </button>
           </div>

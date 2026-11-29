@@ -1,0 +1,47 @@
+--- a/src/components/PlayerBar.tsx
++++ b/src/components/PlayerBar.tsx
+@@ -274,21 +274,15 @@
+               </p>
+             </div>
+           </div>
+-          <div className="flex items-center gap-2 shrink-0">
++          <div className="flex items-center gap-1 shrink-0">
+             <button
+               type="button"
+-              aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
+-              onClick={onToggleFavorite}
+-              className={`w-11 h-11 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full ${
+-                isFavorite ? 'text-primary' : 'text-on-surface-variant'
+-              }`}
++              aria-label="Previous track"
++              onClick={onPrev}
++              className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+             >
+-              <span
+-                className={`material-symbols-outlined text-title-lg ${
+-                  isFavorite ? 'material-fill' : 'material-outline'
+-                }`}
+-              >
+-                favorite
++              <span className="material-symbols-outlined text-headline-sm">
++                skip_previous
+               </span>
+             </button>
+             <button
+@@ -301,6 +295,16 @@
+                 {isPlaying ? 'pause' : 'play_arrow'}
+               </span>
+             </button>
++            <button
++              type="button"
++              aria-label="Next track"
++              onClick={onNext}
++              className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
++            >
++              <span className="material-symbols-outlined text-headline-sm">
++                skip_next
++              </span>
++            </button>
+           </div>
+           {/* Subtle progress hairline along bottom edge of mini player */}
+           <div className="absolute bottom-0 inset-x-0 h-0.5 bg-outline">

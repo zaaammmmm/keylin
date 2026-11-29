@@ -86,9 +86,11 @@ export function LibraryView({
       <header className="md:hidden sticky top-0 z-20 bg-surface px-4 pt-6 pb-4 flex flex-col gap-4 border-b border-outline-variant">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg">
-              L
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}images/profile.webp`}
+              alt="Profile"
+              className="w-9 h-9 rounded-full object-cover shrink-0"
+            />
             <h1 className="font-headline text-headline-lg text-on-surface">
               Your Library
             </h1>
