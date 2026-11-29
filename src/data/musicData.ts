@@ -18,6 +18,7 @@ export interface PlaylistTrack {
   fallbackGradient: string;
   chords: number[][]; // Frequencies in Hz for Web Audio ambient synth
   tempoMs: number;
+  audioSrc: string;
 }
 
 export interface MemoryItem {
@@ -58,9 +59,10 @@ export const ART_URLS = {
 export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   {
     id: 'our-little-universe',
+    audioSrc: '/audio/were happily ever after.m4a',
     index: 0,
     title: 'we are happily ever after',
-    subtitle: 'Late-night drives • Chapter I',
+    subtitle: 'Colour • MNEK, Hailee Steinfeld',
     description: 'Late-night drives and quiet stargazing together.',
     mobileDescription: 'Late-night drives & stars.',
     trackCount: 12,
@@ -81,10 +83,11 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'songs-that-remind-me',
+    audioSrc: '/audio/therapy session.m4a',
     index: 1,
     title: 'therapy session',
     shortTitleMobile: 'therapy session',
-    subtitle: 'Every melody • Chapter II',
+    subtitle: 'Lily of The Valley • DANIEL',
     description: 'Every melody that brings your smile to mind.',
     mobileDescription: 'Every melody of you.',
     trackCount: 14,
@@ -105,10 +108,11 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'thousand-little-moments',
+    audioSrc: '/audio/cloudly evenings.m4a',
     index: 2,
     title: 'cloudly evenings',
     shortTitleMobile: 'cloudly evenings',
-    subtitle: 'Quiet mornings • Chapter III',
+    subtitle: 'My Love Mine All Mine • Mitski',
     description: 'Coffee mornings, rainy walks, and small laughs.',
     mobileDescription: 'Quiet coffee mornings.',
     trackCount: 16,
@@ -129,9 +133,10 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'way-you-make-me-feel',
+    audioSrc: '/audio/Gyaruuu.m4a',
     index: 3,
     title: 'Gyaruuu',
-    subtitle: 'Golden hour • Chapter IV',
+    subtitle: 'Somewhere Over The Rainbow • Leanne & Naara',
     description: 'Warmth, calm, and golden-hour stillness.',
     mobileDescription: 'Golden-hour stillness.',
     trackCount: 10,
@@ -152,9 +157,10 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
   },
   {
     id: 'from-stardust-to-bloom',
+    audioSrc: '/audio/right before i call my therapist.m4a',
     index: 4,
     title: 'right before i call my therapist',
-    subtitle: 'Recorded for your birthday • Chapter V',
+    subtitle: 'Yours • Raiden, CHANYEOL, LEEHI, CHANGMO',
     description: 'The signature birthday mix—your story in sound.',
     mobileDescription: 'The signature birthday mix.',
     trackCount: 18,
@@ -216,49 +222,51 @@ export const FEATURED_MEMORIES: MemoryItem[] = [
   },
 ];
 
+
 export const WRAPPED_SLIDES: WrappedSlide[] = [
   {
     chapter: 'Chapter 1 of 4',
-    eyebrow: '365 Days of Soundtrack',
-    title: 'A year written in shared songs.',
-    body: 'Every late-night drive, quiet morning coffee, and unplanned laugh found its way into these five playlists.',
-    statLabel: 'Most Played Memory',
-    statValue: 'we are happily ever after',
-    art: ART_URLS.wrapped,
+    eyebrow: 'JHS',
+    title: 'anak-anak bu lili',
+    body: 'back to masa-masa teada beban kehidupan. just fun & play! ingat waktu masih main osis-osisan, pramuka-pramukaan wkwkk. kinda miss that era huhu. timeflies!!!',
+    statLabel: 'Where It All Began',
+    statValue: 'The little girl with endless dreams',
+    art: '/images/wrapped/1.webp',
     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
     cta: 'Next Chapter',
   },
   {
     chapter: 'Chapter 2 of 4',
-    eyebrow: 'Top Sound',
-    title: 'therapy session',
-    body: 'Played 48 times on rainy evenings—because every chorus still sounds like your voice.',
-    statLabel: 'Signature Track',
-    statValue: 'Midnight Rooftop • 3:42',
-    art: ART_URLS.remind,
+    eyebrow: 'SHS',
+    title: 'SMANTI SAFER SCHOOL.',
+    body: 'new friends, new atmosphere, new class (walau masih satu tembok beda ruang) but sokey. really nice that, even we r in different classes, we still spend a lot of time bareng.',
+    statLabel: 'A Chapter to Remember',
+    statValue: 'Growing through every little thing',
+    art: '/images/wrapped/2.webp',
     fallbackGradient: 'from-teal-950 via-emerald-950 to-black',
     cta: 'Next Chapter',
   },
   {
     chapter: 'Chapter 3 of 4',
-    eyebrow: 'Collected Moments',
-    title: 'cloudly evenings.',
-    body: 'From stargazing in October to botanical walks in May, each track holds a timestamp we lived.',
-    statLabel: 'Total Listening Time',
-    statValue: '1,420 minutes together',
-    art: ART_URLS.moments,
+    eyebrow: 'Undergraduate',
+    title: 'S.Pd gurl.',
+    body: 'ohiyaa, dari kemarin belum terucapkan dengan benar. SELAMAT BERGELAR YEE, happy akhirnya di JF ada yg sudah BERLEGAR wkwk. S.Pd! doakan nyusul secepatnya. ',
+    statLabel: 'What Makes You Special',
+    statValue: 'A heart that keeps growing',
+    art: '/images/wrapped/3.webp',
     fallbackGradient: 'from-green-950 via-stone-900 to-black',
-    cta: 'Reveal Final Note',
+    cta: 'Next Chapter',
   },
   {
     chapter: 'Chapter 4 of 4',
     eyebrow: 'Happy Birthday',
-    title: 'right before i call my therapist.',
-    body: 'Thank you for making ordinary days feel luminous. Press play whenever you want to hear how much you mean to me.',
-    statLabel: 'Final Gift',
-    statValue: 'right before i call my therapist Mix',
-    art: ART_URLS.stardust,
+    title: '21th yo gurl.',
+    body: 'happy for u on ur 21th yo, may the universe be kind to you. @ambtt.ee jaga bae-bae anak orang e! jangan dibikin nangis, cengeng KEYSIA EFELIN BUNGALAN ini.',
+    statLabel: 'My Wish for You',
+    statValue: 'May life be as beautiful as the heart you carry',
+    art: '/images/wrapped/4.webp',
     fallbackGradient: 'from-emerald-900 via-green-950 to-black',
-    cta: 'Play Our Song',
+    cta: 'Read Your Letter',
   },
 ];
+

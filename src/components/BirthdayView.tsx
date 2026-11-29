@@ -61,7 +61,7 @@ export function BirthdayView() {
             <span>ULANG TAHUN!</span>
           </h1>
           <p className="birthday-subtitle">
-            Another trip around the sun. Another chapter to make beautiful.
+            welcome 21+++. satu langkah lebih dewasa,,, SEMANGATT!!
           </p>
         </header>
 
@@ -88,18 +88,18 @@ export function BirthdayView() {
           <div className="birthday-cake-sparkle sparkle-one" aria-hidden="true">✦</div>
           <div className="birthday-cake-sparkle sparkle-two" aria-hidden="true">✧</div>
           <div className="birthday-cake-sparkle sparkle-three" aria-hidden="true">✦</div>
-          <p className="birthday-cake-caption">A cake made of pixels, wrapped in love.</p>
+          <p className="birthday-cake-caption">kue virtual dulu, yg asli minta @ambtt.ee.</p>
         </div>
 
         <div className="birthday-wish-card">
-          <span className="birthday-card-icon" aria-hidden="true">♥</span>
+          {/* <span className="birthday-card-icon" aria-hidden="true">♥</span> */}
           <div>
-            <p className="birthday-card-label">A WISH FOR YOU</p>
+            {/* <p className="birthday-card-label">A WISH FOR YOU</p> */}
             <p className="birthday-wish">
-              May your days be softer, your laugh a little louder, and your dreams closer than ever.
+              hidup lebih lama ya,.. semoga semesta selalu berpihak sama sidera's girl ini.
             </p>
           </div>
-          <span className="birthday-card-sparkle" aria-hidden="true">✧</span>
+          {/* <span className="birthday-card-sparkle" aria-hidden="true">✧</span> */}
         </div>
 
         {/* <div className="birthday-mini-moments" aria-label="Birthday wishes">

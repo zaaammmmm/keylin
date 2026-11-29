@@ -226,10 +226,10 @@ export function LibraryView({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
                 </div>
-                <div className="p-3">
+                {/* <div className="p-3">
                   <p className="font-title text-title-md text-on-surface truncate">{photo.title}</p>
                   <p className="mt-0.5 font-body text-body-sm text-on-surface-variant">{photo.caption}</p>
-                </div>
+                </div> */}
               </div>
             ))}
           </div>
@@ -499,7 +499,7 @@ export function LibraryView({
         key={photo.id}
         type="button"
         onClick={() => onSelectPhoto?.(photo.id)}
-        className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="group flex flex-col h-full text-left rounded-xl bg-surface-container p-4 hover:bg-surface-container-high transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {/* Placeholder / Thumbnail Image */}
         <div className="relative aspect-square w-full rounded-lg mb-4 overflow-hidden">
@@ -512,12 +512,12 @@ export function LibraryView({
           />
         </div>
 
-        <h3 className="font-title text-title-md truncate w-full text-on-surface group-hover:text-primary transition-colors">
+        {/* <h3 className="font-title text-title-md truncate w-full text-on-surface group-hover:text-primary transition-colors">
           {photo.title}
         </h3>
         <p className="font-body text-body-sm text-on-surface-variant line-clamp-1">
           {photo.caption}
-        </p>
+        </p> */}
       </button>
     ))}
   </div>

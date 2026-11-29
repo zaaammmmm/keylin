@@ -143,7 +143,7 @@ export function WrappedStoryModal({
           </div>
 
           {/* Highlight Stat Card */}
-          <div className="rounded-md bg-sidebar p-4 flex items-center justify-between border border-outline">
+          {/* <div className="rounded-md bg-sidebar p-4 flex items-center justify-between border border-outline">
             <div>
               <p className="font-label text-label-sm text-on-surface-variant uppercase">
                 {slide.statLabel}
@@ -157,7 +157,7 @@ export function WrappedStoryModal({
                 headphones
               </span>
             </span>
-          </div>
+          </div> */}
         </main>
 
         {/* Touch-Friendly Bottom Navigation Controls */}

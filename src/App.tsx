@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { synthPlayer } from './audio/synthPlayer';
 import { HomeView } from './components/HomeView';
 import { FeaturedNotesModal } from './components/FeaturedNotesModal';
 import { BirthdayView } from './components/BirthdayView';
@@ -23,7 +22,7 @@ export default function App() {
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(4); // Default: From Stardust to Bloom
   const [isPlaying, setIsPlaying] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(102); // 1:42 matching Stitch design
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [volume, setVolume] = useState(0.75);
   const [isMuted, setIsMuted] = useState(false);
   const [shuffle, setShuffle] = useState(false);
@@ -46,6 +45,7 @@ export default function App() {
   });
 
   const mainRef = useRef<HTMLElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     try {
@@ -83,17 +83,11 @@ export default function App() {
     setCurrentTrackIndex(safeIdx);
     setElapsedSeconds(0);
     setIsPlaying(true);
-    synthPlayer.start(safeIdx);
   }, []);
 
   const handleTogglePlay = useCallback(() => {
     setIsPlaying((prev) => {
       const next = !prev;
-      if (next) {
-        synthPlayer.start(currentTrackIndex);
-      } else {
-        synthPlayer.pause();
-      }
       return next;
     });
   }, [currentTrackIndex]);
@@ -112,39 +106,71 @@ export default function App() {
 
   const handlePrev = useCallback(() => {
     if (elapsedSeconds > 5) {
+      if (audioRef.current) audioRef.current.currentTime = 0;
       setElapsedSeconds(0);
       return;
     }
     selectTrack(currentTrackIndex - 1);
   }, [currentTrackIndex, elapsedSeconds, selectTrack]);
 
-  // Playback timer
+  // Load the selected playlist's local audio file. The player stays mounted
+  // at the app level, so playback continues while navigating between pages.
   useEffect(() => {
-    if (!isPlaying) return;
+    const audio = audioRef.current;
+    if (!audio) return;
     const track = PLAYLIST_TRACKS[currentTrackIndex] ?? PLAYLIST_TRACKS[4];
-    const timer = window.setInterval(() => {
-      setElapsedSeconds((prev) => {
-        if (prev + 1 >= track.durationSeconds) {
-          if (repeat) {
-            return 0;
-          }
-          window.setTimeout(() => handleNext(), 0);
-          return 0;
-        }
-        return prev + 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, currentTrackIndex, repeat, handleNext]);
+    audio.src = track.audioSrc;
+    audio.load();
+    setElapsedSeconds(0);
+  }, [currentTrackIndex]);
 
-  // Sync synth volume
+  // Keep browser audio playback and React player state in sync.
   useEffect(() => {
-    synthPlayer.setVolume(volume, isMuted);
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      void audio.play().catch((error: unknown) => {
+        console.error('Unable to play local playlist audio:', error);
+        setIsPlaying(false);
+      });
+    } else {
+      audio.pause();
+    }
+  }, [isPlaying, currentTrackIndex]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = isMuted ? 0 : volume;
   }, [volume, isMuted]);
 
+  const handleTimeUpdate = () => {
+    const audio = audioRef.current;
+    if (audio && Number.isFinite(audio.currentTime)) {
+      setElapsedSeconds(audio.currentTime);
+    }
+  };
+
+  const handleAudioEnded = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (repeat) {
+      audio.currentTime = 0;
+      void audio.play().catch((error: unknown) => {
+        console.error('Unable to repeat local playlist audio:', error);
+        setIsPlaying(false);
+      });
+      return;
+    }
+    handleNext();
+  };
+
   const handleSeek = (pct: number) => {
-    const track = PLAYLIST_TRACKS[currentTrackIndex] ?? PLAYLIST_TRACKS[4];
-    setElapsedSeconds(Math.round(pct * track.durationSeconds));
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    audio.currentTime = Math.max(0, Math.min(1, pct)) * audio.duration;
+    setElapsedSeconds(audio.currentTime);
   };
 
   const handleVolumeChange = (vol: number) => {
@@ -167,6 +193,16 @@ export default function App() {
 
   return (
     <div className="h-screen flex flex-col bg-sidebar text-on-surface overflow-hidden">
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={handleAudioEnded}
+        onError={() => {
+          console.error('Playlist audio file could not be loaded:', PLAYLIST_TRACKS[currentTrackIndex]?.audioSrc);
+          setIsPlaying(false);
+        }}
+      />
       {/* Main 2-column workspace above persistent player */}
       <div className="flex flex-1 min-h-0">
         <Sidebar

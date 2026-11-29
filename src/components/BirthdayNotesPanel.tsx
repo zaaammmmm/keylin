@@ -1,29 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 
 const NOTE_SEGMENTS = [
-  { type: 'eyebrow', text: 'A little note for you' },
+  { type: 'eyebrow', text: 'kata-kata kata' },
   { type: 'salutation', text: 'Dear you,' },
   { type: 'title', text: 'Happy Birthday!' },
   {
     type: 'paragraph',
-    text: 'Semoga hari ini terasa sehangat lagu favoritmu. Terima kasih sudah hadir, membawa warna ke hal-hal sederhana, dan membuat banyak momen terasa lebih berarti.',
+    text: 'Semoga di usia yang bukan anak-anak ini lagi selalu diberikan kesehatan dan kebahagiaan dunia akhirat ya. 21thn! Dipermudah segala urusan, kerjaan & kesibukan yg banyak bgt itu. Goals 100 tahun kedepan secepatnya tercapai.',
   },
   {
     type: 'paragraph',
-    text: 'Semoga langkahmu ke depan dipenuhi hal baik, hati yang selalu punya alasan untuk bahagia, dan mimpi-mimpi yang satu per satu menemukan jalannya.',
+    text: 'Thx yaa, Makasih sudah menjadi bagian penting di hidup banyak orang. Terus jadi keylin yang kita kenal.. Senang kenal key yang dulu, yang sekarang, dan yang besok. Di kehidupan selanjutnya, mari selalu berteman ye..',
   },
-  { type: 'signature', text: 'You deserve all the beautiful things.' },
+  { type: 'signature', text: 'u deserve all the beautiful things.' },
   { type: 'signoff', text: 'With love ♡' },
   { type: 'wish-heading', text: 'A wish for this year' },
-  { type: 'wish', text: 'More reasons to smile, even on ordinary days.' },
-  { type: 'wish', text: 'Courage to chase every little and big dream.' },
-  { type: 'wish', text: 'People who love you gently and genuinely.' },
-  { type: 'wish', text: 'Peace in your heart, wherever life takes you.' },
-  { type: 'footer-label', text: 'MADE JUST FOR YOU' },
-  {
-    type: 'footer',
-    text: 'This little corner is a reminder: today, the whole playlist is celebrating you.',
-  },
+  { type: 'wish', text: 'Semoga selalu ada alasan buat senyum di tengah dunia yg amburadul ini.' },
+  { type: 'wish', text: 'Semoga semua goals, sekecil atau sebesar apa pun, satu per satu bisa terwujud.' },
+  { type: 'wish', text: 'Semoga selalu dikelilingi orang-orang baik.' },
+  { type: 'wish', text: 'Semoga selalu punya tempat buat pulang (ingat masih ada JUST FRIEND)' },
+  // { type: 'footer-label', text: 'MADE JUST FOR YOU' },
+  // {
+  //   type: 'footer',
+  //   text: 'This little corner is a reminder: today, the whole playlist is celebrating you.',
+  // },
 ] as const;
 
 const TOTAL_CHARACTERS = NOTE_SEGMENTS.reduce((total, segment) => total + segment.text.length, 0);
@@ -77,14 +77,14 @@ function BirthdayNoteContent() {
       <button
         type="button"
         onClick={() => setIsRevealed(true)}
-        className="group flex min-h-16 w-full items-center justify-center gap-3 rounded-xl border border-primary/30 bg-surface-container px-5 py-4 text-center transition-all duration-300 hover:border-primary/70 hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        className="group flex min-h-16 w-full items-center justify-center gap-3 rounded-xl border border-primary/30 bg-surface-container px-5 py-4 text-center transition-all duration-300 hover:border-primary/70 hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
         aria-label="Open your birthday letter"
       >
         <span className="material-symbols-outlined text-primary transition-transform duration-300 group-hover:scale-110">mail</span>
         <span className="font-label text-label-md font-semibold uppercase tracking-[0.16em] text-on-surface">
           A birthday letter for you
         </span>
-        <span className="material-symbols-outlined text-primary transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+        {/* <span className="material-symbols-outlined text-primary transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span> */}
       </button>
     );
   }
@@ -100,9 +100,9 @@ function BirthdayNoteContent() {
 
       <div className="birthday-note-card birthday-note-card--letter relative overflow-hidden rounded-xl border border-white/10 bg-[#17231b] p-5">
         <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-primary/10 blur-2xl" />
-        <p className="font-label text-label-sm uppercase tracking-widest text-primary/90">
+        {/* <p className="font-label text-label-sm uppercase tracking-widest text-primary/90">
           {renderText('salutation')}
-        </p>
+        </p> */}
         <h2 className="mt-3 min-h-8 font-display text-2xl font-extrabold leading-tight tracking-tight text-white">
           {renderText('title')}
         </h2>
@@ -141,7 +141,7 @@ function BirthdayNoteContent() {
         </ul>
       </div>
 
-      <div className="birthday-note-footer flex items-center gap-3 px-1">
+      {/* <div className="birthday-note-footer flex items-center gap-3 px-1">
         <span className="h-px flex-1 bg-outline-variant" />
         <span className="font-label text-label-sm tracking-widest text-on-surface-variant">
           {renderText('footer-label')}
@@ -150,7 +150,7 @@ function BirthdayNoteContent() {
       </div>
       <p className="birthday-note-footer-copy min-h-10 text-center font-body text-xs leading-5 text-on-surface-variant">
         {renderText('footer')}
-      </p>
+      </p> */}
     </div>
   );
 }

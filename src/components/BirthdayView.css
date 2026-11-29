@@ -273,7 +273,7 @@
   margin-top: 32px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
-  color: #907f91;
+  color: #ff7abe;
   font: 700 8px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.13em;
   opacity: 0;
@@ -284,7 +284,7 @@
   padding: 9px 12px;
   border: 1px solid rgba(255, 210, 124, 0.35);
   background: rgba(255, 210, 124, 0.08);
-  color: #ffda9a;
+  color: #ff7abe;
   cursor: pointer;
   font: inherit;
   letter-spacing: 0.08em;
@@ -292,7 +292,7 @@
 }
 
 .birthday-footer button:hover { transform: translateY(-2px); background: rgba(255, 210, 124, 0.16); }
-.birthday-footer button:focus-visible { outline: 2px solid #ffd27c; outline-offset: 3px; }
+.birthday-footer button:focus-visible { outline: 2px solid #ff7abe; outline-offset: 3px; }
 
 @media (max-width: 640px) {
   .birthday-page { padding: 12px; }

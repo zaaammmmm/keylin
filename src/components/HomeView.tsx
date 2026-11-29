@@ -307,9 +307,6 @@ export function HomeView({
               >
                 Featured Notes
               </h2>
-              <span className="font-body text-body-sm text-on-surface-variant whitespace-nowrap">
-                Liner notes
-              </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
@@ -354,14 +351,14 @@ export function HomeView({
             <article className="flex-1 rounded-md bg-secondary p-6 text-on-secondary flex flex-col justify-between gap-4 relative overflow-hidden">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="font-label text-label-sm text-primary uppercase block">
+                  {/* <span className="font-label text-label-sm text-primary uppercase block">
                     Interactive Story
-                  </span>
+                  </span> */}
                   <h3 className="font-headline text-headline-md text-on-secondary mt-1">
-                    Your Year in Bloom
+                    Your Journey in Bloom
                   </h3>
                   <p className="font-body text-body-md text-on-secondary opacity-90 mt-2 text-pretty">
-                    365 days of shared songs, 5 custom playlists, and one final
+                    365 days of life, 4 journey, and one final
                     birthday note waiting at the end.
                   </p>
                 </div>
