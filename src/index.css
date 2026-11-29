@@ -158,3 +158,94 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #3e3e3e;
 }
+
+
+/* Birthday letter: subtle AI-style typing caret */
+.birthday-note-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--color-primary);
+  animation: birthday-note-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes birthday-note-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-note-caret { animation: none; }
+}
+
+
+/* Birthday letter: layered motion beyond the character-by-character reveal. */
+.birthday-note-reveal {
+  animation: birthday-note-arrive 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+}
+
+.birthday-note-card {
+  position: relative;
+  opacity: 0;
+  animation: birthday-note-card-arrive 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.birthday-note-card--letter { animation-delay: 140ms; }
+.birthday-note-card--wishes { animation-delay: 360ms; }
+
+.birthday-note-card--letter::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -45%;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.075), transparent);
+  transform: skewX(-16deg);
+  animation: birthday-note-sheen 1.25s 500ms ease-out both;
+}
+
+.birthday-note-footer,
+.birthday-note-footer-copy {
+  opacity: 0;
+  animation: birthday-note-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.birthday-note-footer { animation-delay: 520ms; }
+.birthday-note-footer-copy { animation-delay: 620ms; }
+
+.birthday-note-caret {
+  box-shadow: 0 0 9px rgb(30 215 96 / 0.45);
+  transition: opacity 180ms ease;
+}
+
+@keyframes birthday-note-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes birthday-note-card-arrive {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes birthday-note-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes birthday-note-sheen {
+  from { left: -45%; opacity: 0; }
+  20% { opacity: 1; }
+  to { left: 125%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-note-reveal,
+  .birthday-note-card,
+  .birthday-note-footer,
+  .birthday-note-footer-copy { animation: none; opacity: 1; filter: none; transform: none; }
+  .birthday-note-card--letter::after { animation: none; }
+  .birthday-note-caret { animation: none; }
+}

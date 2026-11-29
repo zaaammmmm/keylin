@@ -1,6 +1,6 @@
 import { PLAYLIST_TRACKS } from '../data/musicData';
 
-export type AppRoute = 'home' | 'search' | 'library';
+export type AppRoute = 'home' | 'search' | 'library' | 'birthday';
 
 interface SidebarProps {
   activeRoute: AppRoute;
@@ -35,7 +35,7 @@ export function Sidebar({
           </span>
           <div className="min-w-0">
             <p className="font-label text-label-md text-on-sidebar tracking-tight leading-tight whitespace-nowrap">
-              Keaeyyiii
+              kyslhyn
             </p>
           </div>
         </button>
@@ -108,6 +108,33 @@ export function Sidebar({
                 </span>
                 <span className="font-label text-label-lg whitespace-nowrap">
                   Your Library
+                </span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate('birthday')}
+                aria-current={activeRoute === 'birthday' ? 'page' : undefined}
+                className={`w-full flex items-center gap-4 px-2 py-2 rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  activeRoute === 'birthday'
+                    ? 'bg-surface-container text-primary'
+                    : 'text-on-surface-variant hover:text-on-sidebar'
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-headline-md ${
+                    activeRoute === 'birthday' ? 'material-fill' : 'material-outline'
+                  }`}
+                  aria-hidden="true"
+                >
+                  cake
+                </span>
+                <span className="font-label text-label-lg whitespace-nowrap">
+                  Birthday
+                </span>
+                <span className="ml-auto text-[9px] leading-none text-primary" aria-hidden="true">
+                  ✦
                 </span>
               </button>
             </li>

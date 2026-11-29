@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { synthPlayer } from './audio/synthPlayer';
 import { HomeView } from './components/HomeView';
 import { FeaturedNotesModal } from './components/FeaturedNotesModal';
+import { BirthdayView } from './components/BirthdayView';
 import {
   DesktopBirthdayNotesPanel,
   MobileBirthdayNotesPanel,
@@ -226,6 +227,8 @@ export default function App() {
               onToggleTrackFavorite={toggleTrackFavorite}
             />
           )}
+
+          {activeRoute === 'birthday' && <BirthdayView />}
 
           {/* Mobile birthday letter: placed after the active page content. */}
           <MobileBirthdayNotesPanel />
