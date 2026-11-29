@@ -9,7 +9,6 @@ import {
 } from './components/BirthdayNotesPanel';
 import { LibraryView } from './components/LibraryView';
 import { PlayerBar } from './components/PlayerBar';
-import { SearchView } from './components/SearchView';
 import { Sidebar, type AppRoute } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { WrappedStoryModal } from './components/WrappedStoryModal';
@@ -29,7 +28,6 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [isWrappedOpen, setIsWrappedOpen] = useState(false);
   const [activeNoteIndex, setActiveNoteIndex] = useState(0);
   const [isFeaturedNoteOpen, setIsFeaturedNoteOpen] = useState(false);
@@ -184,14 +182,11 @@ export default function App() {
           className="flex-1 bg-surface text-on-surface overflow-y-auto"
         >
           <TopBar
-            activeRoute={activeRoute}
             canGoBack={canGoBack}
             canGoForward={canGoForward}
             onGoBack={handleGoBack}
             onGoForward={handleGoForward}
             onOpenWrapped={() => setIsWrappedOpen(true)}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
           />
 
           {activeRoute === 'home' && (
@@ -207,16 +202,6 @@ export default function App() {
             />
           )}
 
-          {activeRoute === 'search' && (
-            <SearchView
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              currentTrackIndex={currentTrackIndex}
-              isPlaying={isPlaying}
-              onSelectTrack={selectTrack}
-              onOpenWrapped={() => setIsWrappedOpen(true)}
-            />
-          )}
 
           {activeRoute === 'library' && (
             <LibraryView
@@ -228,10 +213,11 @@ export default function App() {
             />
           )}
 
+
           {activeRoute === 'birthday' && <BirthdayView />}
 
           {/* Mobile birthday letter: placed after the active page content. */}
-          <MobileBirthdayNotesPanel />
+          {activeRoute === 'home' && <MobileBirthdayNotesPanel />}
         </main>
 
         {/* Persistent desktop right rail fills the unused workspace on every page. */}

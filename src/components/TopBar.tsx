@@ -1,25 +1,18 @@
-import type { AppRoute } from './Sidebar';
 
 interface TopBarProps {
-  activeRoute: AppRoute;
   canGoBack: boolean;
   canGoForward: boolean;
   onGoBack: () => void;
   onGoForward: () => void;
   onOpenWrapped: () => void;
-  searchQuery: string;
-  onSearchChange: (value: string) => void;
 }
 
 export function TopBar({
-  activeRoute,
   canGoBack,
   canGoForward,
   onGoBack,
   onGoForward,
   onOpenWrapped,
-  searchQuery,
-  onSearchChange,
 }: TopBarProps) {
   return (
     <header className="hidden md:flex sticky top-0 z-20 items-center justify-between gap-4 px-4 md:px-6 py-4 bg-surface border-b border-outline-variant">
@@ -57,22 +50,6 @@ export function TopBar({
           </button>
         </div>
 
-        {activeRoute === 'search' && (
-          <div className="relative flex-1 max-w-md">
-            <span className="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
-              search
-            </span>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search playlists, songs, or memories..."
-              aria-label="Search playlists, songs, or memories"
-              autoFocus
-              className="w-full rounded-full bg-surface-container-high text-on-surface placeholder:text-on-surface-variant pl-11 pr-4 py-2 border border-transparent focus:border-on-surface focus:outline-none font-body text-body-md"
-            />
-          </div>
-        )}
       </div>
 
       <div className="flex items-center gap-2 md:gap-4 shrink-0">

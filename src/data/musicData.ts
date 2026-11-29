@@ -16,7 +16,6 @@ export interface PlaylistTrack {
   durationSeconds: number;
   art: string;
   fallbackGradient: string;
-  searchQuery: string;
   chords: number[][]; // Frequencies in Hz for Web Audio ambient synth
   tempoMs: number;
 }
@@ -32,19 +31,8 @@ export interface MemoryItem {
   art: string;
   fallbackGradient: string;
   linkedTrackIndex: number;
-  searchQuery: string;
 }
 
-export interface CategoryCard {
-  id: string;
-  title: string;
-  art: string;
-  fallbackGradient: string;
-  accentBg: boolean;
-  filterTerm?: string;
-  linkedTrackIndex?: number;
-  opensWrapped?: boolean;
-}
 
 export interface WrappedSlide {
   chapter: string;
@@ -83,7 +71,6 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
     durationSeconds: 222,
     art: ART_URLS.universe,
     fallbackGradient: 'from-emerald-950 via-slate-900 to-indigo-950',
-    searchQuery: 'we are happily ever after late night drives stargazing together',
     chords: [
       [220.0, 277.18, 329.63, 415.3],   // Amaj7
       [196.0, 246.94, 293.66, 369.99],  // Gmaj7
@@ -108,7 +95,6 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
     durationSeconds: 245,
     art: ART_URLS.remind,
     fallbackGradient: 'from-teal-950 via-emerald-950 to-neutral-900',
-    searchQuery: 'therapy session melodies smile quiet mornings',
     chords: [
       [261.63, 329.63, 392.0, 493.88],  // Cmaj7
       [246.94, 293.66, 369.99, 440.0],  // Bm7
@@ -133,7 +119,6 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
     durationSeconds: 208,
     art: ART_URLS.moments,
     fallbackGradient: 'from-green-950 via-stone-900 to-emerald-950',
-    searchQuery: 'cloudly evenings botanical walk coffee rainy walks',
     chords: [
       [293.66, 349.23, 440.0, 523.25],  // Dm7
       [196.0, 246.94, 293.66, 349.23],  // G7
@@ -157,7 +142,6 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
     durationSeconds: 258,
     art: ART_URLS.feel,
     fallbackGradient: 'from-amber-950 via-stone-900 to-emerald-950',
-    searchQuery: 'gyaruuu golden hour warmth calm stillness',
     chords: [
       [174.61, 220.0, 261.63, 329.63],  // Fmaj7
       [164.81, 196.0, 246.94, 293.66],  // Em7
@@ -183,7 +167,6 @@ export const PLAYLIST_TRACKS: PlaylistTrack[] = [
     durationSeconds: 238,
     art: ART_URLS.stardust,
     fallbackGradient: 'from-emerald-900 via-green-950 to-neutral-950',
-    searchQuery: 'right before i call my therapist birthday midnight rooftop first light signature mix',
     chords: [
       [246.94, 311.13, 369.99, 466.16], // Bmaj7
       [220.0, 277.18, 329.63, 415.3],   // Amaj7
@@ -206,7 +189,6 @@ export const FEATURED_MEMORIES: MemoryItem[] = [
     art: ART_URLS.universe,
     fallbackGradient: 'from-emerald-950 via-slate-900 to-indigo-950',
     linkedTrackIndex: 0,
-    searchQuery: 'we are happily ever after midnight rooftop oct 14 city lights stars',
   },
   {
     id: 'botanical-walk',
@@ -219,7 +201,6 @@ export const FEATURED_MEMORIES: MemoryItem[] = [
     art: ART_URLS.moments,
     fallbackGradient: 'from-green-950 via-stone-900 to-emerald-950',
     linkedTrackIndex: 2,
-    searchQuery: 'botanical walk may 22 cloudly evenings rain headphones',
   },
   {
     id: 'first-light-in-bloom',
@@ -232,66 +213,6 @@ export const FEATURED_MEMORIES: MemoryItem[] = [
     art: ART_URLS.stardust,
     fallbackGradient: 'from-emerald-900 via-green-950 to-neutral-950',
     linkedTrackIndex: 4,
-    searchQuery: 'first light in bloom birthday track from stardust to bloom',
-  },
-];
-
-export const SEARCH_SUGGESTIONS = [
-  { label: 'we are happily ever after', query: 'Universe', accent: false },
-  { label: 'Midnight Rooftop', query: 'Midnight', accent: false },
-  { label: 'cloudly evenings', query: 'Moments', accent: false },
-  { label: 'right before i call my therapist', query: 'Stardust', accent: true },
-  { label: 'Botanical Walk', query: 'Botanical', accent: false },
-];
-
-export const SEARCH_CATEGORIES: CategoryCard[] = [
-  {
-    id: 'birthday-mixes',
-    title: 'Birthday Mixes',
-    art: ART_URLS.stardust,
-    fallbackGradient: 'from-emerald-900 to-green-950',
-    accentBg: true,
-    filterTerm: 'Stardust',
-  },
-  {
-    id: 'late-night-drives',
-    title: 'Late-Night Drives',
-    art: ART_URLS.universe,
-    fallbackGradient: 'from-neutral-800 to-neutral-900',
-    accentBg: false,
-    filterTerm: 'Universe',
-  },
-  {
-    id: 'quiet-mornings',
-    title: 'Quiet Mornings',
-    art: ART_URLS.remind,
-    fallbackGradient: 'from-neutral-800 to-neutral-900',
-    accentBg: false,
-    filterTerm: 'melody',
-  },
-  {
-    id: 'golden-hour',
-    title: 'Golden Hour',
-    art: ART_URLS.feel,
-    fallbackGradient: 'from-neutral-800 to-neutral-900',
-    accentBg: false,
-    filterTerm: 'Golden',
-  },
-  {
-    id: 'botanical-walks',
-    title: 'Botanical Walks',
-    art: ART_URLS.moments,
-    fallbackGradient: 'from-neutral-800 to-neutral-900',
-    accentBg: false,
-    filterTerm: 'Botanical',
-  },
-  {
-    id: 'wrapped-stories',
-    title: 'Wrapped Stories',
-    art: ART_URLS.wrapped,
-    fallbackGradient: 'from-emerald-900 to-green-950',
-    accentBg: true,
-    opensWrapped: true,
   },
 ];
 

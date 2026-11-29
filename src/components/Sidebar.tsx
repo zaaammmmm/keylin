@@ -1,6 +1,6 @@
 import { PLAYLIST_TRACKS } from '../data/musicData';
 
-export type AppRoute = 'home' | 'search' | 'library' | 'birthday';
+export type AppRoute = 'home' | 'library' | 'birthday';
 
 interface SidebarProps {
   activeRoute: AppRoute;
@@ -63,28 +63,6 @@ export function Sidebar({
                   home
                 </span>
                 <span className="font-label text-label-lg whitespace-nowrap">Home</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => onNavigate('search')}
-                aria-current={activeRoute === 'search' ? 'page' : undefined}
-                className={`w-full flex items-center gap-4 px-2 py-2 rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                  activeRoute === 'search'
-                    ? 'bg-surface-container text-on-sidebar'
-                    : 'text-on-surface-variant hover:text-on-sidebar'
-                }`}
-              >
-                <span
-                  className={`material-symbols-outlined text-headline-md ${
-                    activeRoute === 'search' ? 'material-fill' : 'material-outline'
-                  }`}
-                  aria-hidden="true"
-                >
-                  search
-                </span>
-                <span className="font-label text-label-lg whitespace-nowrap">Search</span>
               </button>
             </li>
             <li>

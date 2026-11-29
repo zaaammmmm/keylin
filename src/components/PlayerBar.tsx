@@ -341,27 +341,6 @@ export function PlayerBar({
             <li>
               <button
                 type="button"
-                onClick={() => onNavigate('search')}
-                aria-current={activeRoute === 'search' ? 'page' : undefined}
-                className={`w-full min-h-[44px] flex flex-col items-center justify-center gap-1 ${
-                  activeRoute === 'search'
-                    ? 'text-on-sidebar'
-                    : 'text-on-surface-variant'
-                }`}
-              >
-                <span
-                  className={`material-symbols-outlined text-headline-md ${
-                    activeRoute === 'search' ? 'material-fill' : 'material-outline'
-                  }`}
-                >
-                  search
-                </span>
-                <span className="font-label text-label-sm">Search</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
                 onClick={() => onNavigate('library')}
                 aria-current={activeRoute === 'library' ? 'page' : undefined}
                 className={`w-full min-h-[44px] flex flex-col items-center justify-center gap-1 ${
@@ -378,6 +357,28 @@ export function PlayerBar({
                   library_music
                 </span>
                 <span className="font-label text-label-sm">Library</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate('birthday')}
+                aria-current={activeRoute === 'birthday' ? 'page' : undefined}
+                className={`w-full min-h-[44px] flex flex-col items-center justify-center gap-1 ${
+                  activeRoute === 'birthday'
+                    ? 'text-primary'
+                    : 'text-on-surface-variant'
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-headline-md ${
+                    activeRoute === 'birthday' ? 'material-fill' : 'material-outline'
+                  }`}
+                  aria-hidden="true"
+                >
+                  cake
+                </span>
+                <span className="font-label text-label-sm">Birthday</span>
               </button>
             </li>
             <li>
